@@ -1,10 +1,47 @@
+<!-- DEBUG-VIEW START 1 APPPATH\Views\frontend\home.php -->
 <!DOCTYPE html>
 <html lang="hi">
 <head>
+<script  id="debugbar_loader" data-time="1797245439.828268" src="http://localhost:8080/index.php?debugbar"></script><script  id="debugbar_dynamic_script"></script><style  id="debugbar_dynamic_style"></style><script class="kint-rich-script">"use strict";(()=>{function m(n){if(!(n instanceof Element))throw new Error("Invalid argument to dedupeElement()");let t=n.ownerDocument,e=E(n);for(let s of t.querySelectorAll(e))n!==s&&s.parentNode.removeChild(s)}function d(n){return n instanceof Element?n.ownerDocument.contains(n):!1}function E(n){if(!(n instanceof Element))throw new Error("Invalid argument to buildClassSelector()");return[n.nodeName,...n.classList].join(".")}function f(n){if(!(n instanceof Element))throw new Error("Invalid argument to selectText()");let t=n.ownerDocument,e=t.getSelection(),s=t.createRange();s.selectNodeContents(n),e.removeAllRanges(),e.addRange(s)}function I(n,t){let e;return function(...s){clearTimeout(e),e=setTimeout(function(){n(...s)},t)}}function x(n){if(!(n instanceof Element))throw new Error("Invalid argument to offsetTop()");return n.offsetTop+(n.offsetParent?x(n.offsetParent):0)}var u=class n{static#e=new Set;static toggleSearchBox(t,e){let s=t.querySelector(".kint-search"),i=t.parentNode;if(s)if(s.classList.toggle("kint-show",e)){if(s.focus(),s.select(),!n.#e.has(s)){let r=i.querySelectorAll("dl").length,o=200;r>1e4&&(o=700),s.addEventListener("keyup",I(n.#t.bind(null,s),o)),n.#e.add(s)}n.#t(s)}else i.classList.remove("kint-search-root")}static#t(t){let e=t.closest(".kint-parent")?.parentNode;if(e)if(t.classList.contains("kint-show")&&t.value.length){let s=e.dataset.lastSearch;if(e.classList.add("kint-search-root"),s!==t.value){e.dataset.lastSearch=t.value,e.classList.remove("kint-search-match");for(let i of e.querySelectorAll(".kint-search-match"))i.classList.remove("kint-search-match");n.#s(e,t.value.toUpperCase())}}else e.classList.remove("kint-search-root")}static#s(t,e){let s=t.cloneNode(!0);for(let c of s.querySelectorAll(".access-path"))c.remove();if(!s.textContent.toUpperCase().includes(e))return;t.classList.add("kint-search-match");let i=t.firstElementChild;for(;i&&i.tagName!=="DT";)i=i.nextElementSibling;if(!i)return;let r=a.getChildContainer(i);if(!r)return;let o,l;for(let c of r.children)c.tagName==="DL"?n.#s(c,e):c.tagName==="UL"&&(c.classList.contains("kint-tabs")?o=c.children:c.classList.contains("kint-tab-contents")&&(l=c.children));if(!(!o||o.length!==l?.length))for(let c=o.length;c--;){let k=!1,F=!1;o[c].textContent.toUpperCase().includes(e)&&(k=!0);let O=l[c].cloneNode(!0);for(let v of O.querySelectorAll(".access-path"))v.remove();if(O.textContent.toUpperCase().includes(e)&&(k=!0,F=!0),k&&o[c].classList.add("kint-search-match"),F)for(let v of l[c].children)v.tagName==="DL"&&n.#s(v,e)}}};var g=class{static sort(t,e){let s=t.dataset.kintTableSort,i=parseInt(s)===e?-1:1,r=t.tBodies[0];[...r.rows].sort(function(o,l){o=o.cells[e].textContent.trim().toLocaleLowerCase(),l=l.cells[e].textContent.trim().toLocaleLowerCase();let c=0;return!isNaN(o)&&!isNaN(l)?(o=parseFloat(o),l=parseFloat(l),c=o-l):isNaN(o)&&!isNaN(l)?c=1:isNaN(l)&&!isNaN(o)?c=-1:c=(""+o).localeCompare(""+l),c*i}).forEach(o=>r.appendChild(o)),i<0?t.dataset.kintTableSort=null:t.dataset.kintTableSort=e}};var a=class n{#e;#t;#s;constructor(t){if(!(t instanceof h))throw new Error("Invalid argument to Rich.constructor()");this.#e=t,this.#e.runOnInit(this.#i.bind(this));let e=new q(this,t);new b(this,t.window,e)}#i(){let t=this.#e.window.document;if(d(this.#t)||(this.#t=t.querySelector("style.kint-rich-style")),this.#t&&m(this.#t),t.querySelector(".kint-rich.kint-file")){this.setupFolder(t);let e=this.#s.querySelector("dd.kint-foldout"),s=Array.from(t.querySelectorAll(".kint-rich.kint-file"));for(let i of s)i.parentNode!==e&&e.appendChild(i);this.#s.classList.add("kint-show")}}addToFolder(t){let e=t.closest(".kint-rich");if(!e)throw new Error("Bad addToFolder");let s=this.#e.window.document;if(this.setupFolder(s),this.folder.contains(t))throw new Error("Bad addToFolder");let i=this.#s.querySelector("dd.kint-foldout"),r=t.closest(".kint-parent, .kint-rich"),o=Array.from(e.querySelectorAll(".kint-folder-trigger"));if(e===r||e.querySelectorAll(".kint-rich > dl").length===1){for(let l of o)l.remove();e.classList.add("kint-file"),i.insertBefore(e,i.firstChild)}else{let l=s.createElement("div");l.classList.add("kint-rich"),l.classList.add("kint-file"),l.appendChild(r.closest(".kint-rich > dl"));let c=e.lastElementChild;c.matches(".kint-rich > footer")&&l.appendChild(c.cloneNode(!0));for(let k of o)k.remove();i.insertBefore(l,i.firstChild)}n.toggle(this.#s.querySelector(".kint-parent"),!0)}setupFolder(t){if(this.#s)d(this.#s)||(this.#s=t.querySelector(".kint-rich.kint-folder"));else{let e=t.createElement("template");e.innerHTML='<div class="kint-rich kint-folder"><dl><dt class="kint-parent"><nav></nav>Kint</dt><dd class="kint-foldout"></dd></dl></div>',this.#s=e.content.firstChild,t.body.appendChild(this.#s)}}get folder(){return d(this.#s)||(this.#s=this.#e.window.document.querySelector(".kint-rich.kint-folder")),this.#s&&m(this.#s),this.#s}isFolderOpen(){let t=this.#s?.querySelector("dd.kint-foldout");if(t)return t.previousSibling.classList.contains("kint-show")}static getChildContainer(t){let e=t.nextElementSibling;for(;e&&!e.matches("dd");)e=e.nextElementSibling;return e}static toggle(t,e){let s=n.getChildContainer(t);s&&(e=t.classList.toggle("kint-show",e),n.#n(s,e))}static switchTab(t){t.parentNode.getElementsByClassName("kint-active-tab")[0].classList.remove("kint-active-tab"),t.classList.add("kint-active-tab");let e=t,s=0;for(;e=e.previousElementSibling;)s++;let i=t.parentNode.nextSibling.children;for(let r=i.length;r--;)r===s?(i[r].classList.add("kint-show"),n.#n(i[r],!0)):i[r].classList.remove("kint-show")}static toggleChildren(t,e){let s=n.getChildContainer(t);if(!s)return;e===void 0&&(e=t.classList.contains("kint-show"));let i=Array.from(s.getElementsByClassName("kint-parent"));for(let r of i)r.classList.toggle("kint-show",e)}static toggleAccessPath(t,e){let s=t.querySelector(".access-path");s?.classList.toggle("kint-show",e)&&f(s)}static#n(t,e){if(t.children.length===2&&t.lastElementChild.matches("ul.kint-tab-contents"))for(let s of t.lastElementChild.children)s.matches("li.kint-show")&&(t=s);if(t.children.length===1&&t.firstElementChild.matches("dl")){let s=t.firstElementChild.firstElementChild;s?.classList?.contains("kint-parent")&&n.toggle(s,e)}}},b=class{#e;#t;#s;#i=null;#n=null;#o=0;constructor(t,e,s){this.#e=t,this.#t=s,this.#s=e,this.#s.addEventListener("click",this.#a.bind(this),!0)}#r(){clearTimeout(this.#i),this.#i=setTimeout(this.#l.bind(this),250)}#l(){clearTimeout(this.#i),this.#i=null,this.#n=null,this.#o=0}#c(){let t=this.#n;if(!t.matches(".kint-parent > nav"))return;let e=t.parentNode;if(this.#o===1)a.toggleChildren(e),this.#t.onTreeChanged(),this.#r(),this.#o=2;else if(this.#o===2){this.#l();let s=e.classList.contains("kint-show"),i=this.#e.folder?.querySelector(".kint-parent"),r=Array.from(this.#s.document.getElementsByClassName("kint-parent"));for(let o of r)o!==i&&o.classList.toggle("kint-show",s);this.#t.onTreeChanged(),this.#t.scrollToFocus()}}#a(t){if(this.#o){this.#c();return}let e=t.target;if(!e.closest(".kint-rich"))return;if(e.tagName==="DFN"&&f(e),e.tagName==="TH"){t.ctrlKey||g.sort(e.closest("table"),e.cellIndex);return}if(e.tagName==="LI"&&e.parentNode.className==="kint-tabs"){if(e.className!=="kint-active-tab"){let i=e.closest("dl")?.querySelector(".kint-parent > nav")??e;a.switchTab(e),this.#t.onTreeChanged(),this.#t.setCursor(i)}return}let s=e.closest("dt");if(e.tagName==="NAV")e.parentNode.tagName==="FOOTER"?(this.#t.setCursor(e),e.parentNode.classList.toggle("kint-show")):s?.classList.contains("kint-parent")&&(a.toggle(s),this.#t.onTreeChanged(),this.#t.setCursor(e),this.#r(),this.#o=1,this.#n=e);else if(e.classList.contains("kint-access-path-trigger"))s&&a.toggleAccessPath(s);else if(e.classList.contains("kint-search-trigger"))s?.matches(".kint-rich > dl > dt.kint-parent")&&u.toggleSearchBox(s);else if(e.classList.contains("kint-folder-trigger")){if(s?.matches(".kint-rich > dl > dt.kint-parent"))this.#e.addToFolder(e),this.#t.onTreeChanged(),this.#t.setCursor(s.querySelector("nav")),this.#t.scrollToFocus();else if(e.parentNode.tagName==="FOOTER"){let i=e.closest(".kint-rich").querySelector(".kint-parent > nav, .kint-rich > footer > nav");this.#e.addToFolder(e),this.#t.onTreeChanged(),this.#t.setCursor(i),this.#t.scrollToFocus()}}else e.classList.contains("kint-search")||(e.tagName==="PRE"&&t.detail===3?f(e):e.closest(".kint-source")&&t.detail===3?f(e.closest(".kint-source")):e.classList.contains("access-path")?f(e):e.tagName!=="A"&&s?.classList.contains("kint-parent")&&(a.toggle(s),this.#t.onTreeChanged(),this.#t.setCursor(s.querySelector("nav"))))}},j=65,G=68,A=70,S=72,K=74,D=75,p=76,V=83,P=9,T=13,B=27,L=32,N=37,R=38,C=39,H=40,M=".kint-rich .kint-parent > nav, .kint-rich > footer > nav, .kint-rich .kint-tabs > li:not(.kint-active-tab)",q=class{#e=[];#t=0;#s=!1;#i;#n;constructor(t,e){this.#i=t,this.#n=e.window,this.#n.addEventListener("keydown",this.#c.bind(this),!0),e.runOnInit(this.onTreeChanged.bind(this))}scrollToFocus(){let t=this.#e[this.#t];if(!t)return;let e=this.#i.folder;if(t===e?.querySelector(".kint-parent > nav"))return;let s=x(t);if(this.#i.isFolderOpen()){let i=e.querySelector("dd.kint-foldout");i.scrollTo(0,s-i.clientHeight/2)}else this.#n.scrollTo(0,s-this.#n.innerHeight/2)}onTreeChanged(){let t=this.#e[this.#t];this.#e=[];let e=this.#i.folder,s=e?.querySelector(".kint-parent > nav"),i=this.#n.document;this.#i.isFolderOpen()&&(i=e,this.#e.push(s));let r=Array.from(i.querySelectorAll(M));for(let o of r)o.offsetParent!==null&&o!==s&&this.#e.push(o);if(s&&!this.#i.isFolderOpen()&&this.#e.push(s),this.#e.length===0){this.#s=!1,this.#r();return}t&&this.#e.indexOf(t)!==-1?this.#t=this.#e.indexOf(t):this.#r()}setCursor(t){if(this.#i.isFolderOpen()&&!this.#i.folder.contains(t)||!t.matches(M))return!1;let e=this.#e.indexOf(t);if(e===-1&&(this.onTreeChanged(),e=this.#e.indexOf(t)),e!==-1){if(e!==this.#t)return this.#t=e,this.#r(),!0;this.#e[e]?.classList.remove("kint-weak-focus")}else console.error("setCursor failed to find target in list",t),console.info("Please report this as a bug in Kint at https://github.com/kint-php/kint");return!1}#o(t){if(this.#e.length===0)return this.#t=0,null;for(this.#t+=t;this.#t<0;)this.#t+=this.#e.length;for(;this.#t>=this.#e.length;)this.#t-=this.#e.length;return this.#r(),this.#t}#r(){let t=this.#n.document.querySelector(".kint-focused");t&&(t.classList.remove("kint-focused"),t.classList.remove("kint-weak-focus")),this.#s&&this.#e[this.#t]?.classList.add("kint-focused")}#l(t){let e=t.closest(".kint-rich .kint-parent ~ dd")?.parentNode.querySelector(".kint-parent > nav");e&&(this.setCursor(e),this.scrollToFocus())}#c(t){if(t.keyCode===B&&t.target.matches(".kint-search")){t.target.blur(),this.#s&&this.#r();return}if(t.target!==this.#n.document.body||t.altKey||t.ctrlKey)return;if(t.keyCode===G){if(this.#s)this.#s=!1;else{if(this.#s=!0,this.onTreeChanged(),this.#e.length===0){this.#s=!1;return}this.scrollToFocus()}this.#r(),t.preventDefault();return}else if(t.keyCode===B){this.#s&&(this.#s=!1,this.#r(),t.preventDefault());return}else if(!this.#s)return;t.preventDefault(),d(this.#e[this.#t])||this.onTreeChanged();let e=this.#e[this.#t];if([P,R,D,H,K].includes(t.keyCode)){t.keyCode===P?this.#o(t.shiftKey?-1:1):t.keyCode===R||t.keyCode===D?this.#o(-1):(t.keyCode===H||t.keyCode===K)&&this.#o(1),this.scrollToFocus();return}if(e.tagName==="LI"&&[L,T,C,p,N,S].includes(t.keyCode)){t.keyCode===L||t.keyCode===T?(a.switchTab(e),this.onTreeChanged()):t.keyCode===C||t.keyCode===p?this.#o(1):(t.keyCode===N||t.keyCode===S)&&this.#o(-1),this.scrollToFocus();return}if(e.parentNode.tagName==="FOOTER"&&e.closest(".kint-rich")){if(t.keyCode===L||t.keyCode===T)e.parentNode.classList.toggle("kint-show");else if(t.keyCode===N||t.keyCode===S)if(e.parentNode.classList.contains("kint-show"))e.parentNode.classList.remove("kint-show");else{this.#l(e.closest(".kint-rich"));return}else if(t.keyCode===C||t.keyCode===p)e.parentNode.classList.add("kint-show");else if(t.keyCode===A&&!this.#i.isFolderOpen()&&e.matches(".kint-rich > footer > nav")){let i=e.closest(".kint-rich").querySelector(".kint-parent > nav, .kint-rich > footer > nav");this.#i.addToFolder(e),this.onTreeChanged(),this.setCursor(i),this.scrollToFocus()}return}let s=e.closest(".kint-parent");if(s){if(t.keyCode===j){a.toggleAccessPath(s);return}if(t.keyCode===A){!this.#i.isFolderOpen()&&s.matches(".kint-rich:not(.kint-folder) > dl > .kint-parent")&&(this.#i.addToFolder(e),this.onTreeChanged(),this.setCursor(e),this.scrollToFocus());return}if(t.keyCode===V){let i=s.closest(".kint-rich > dl")?.querySelector(".kint-search")?.closest(".kint-parent");if(i){e.classList.add("kint-weak-focus"),u.toggleSearchBox(i,!0);return}}if(t.keyCode===L||t.keyCode===T){a.toggle(s),this.onTreeChanged();return}if([C,p,N,S].includes(t.keyCode)){let i=s.classList.contains("kint-show");if(t.keyCode===C||t.keyCode===p){i&&a.toggleChildren(s,!0),a.toggle(s,!0),this.onTreeChanged();return}else if(i){a.toggleChildren(s,!1),a.toggle(s,!1),this.onTreeChanged();return}else{this.#l(s);return}}}}};var y=class{#e;#t;constructor(t){if(!(t instanceof h))throw new Error("Invalid argument to Plain.constructor()");this.#e=t.window,t.runOnInit(this.#s.bind(this))}#s(){d(this.#t)||(this.#t=this.#e.document.querySelector("style.kint-plain-style")),this.#t&&m(this.#t)}};var w=class{#e;constructor(t){if(!(t instanceof h))throw new Error("Invalid argument to Microtime.constructor()");this.#e=t.window,t.runOnInit(this.#t.bind(this))}#t(){let t={},e=this.#e.document.querySelectorAll("[data-kint-microtime-group]");for(let s of e){let i=s.querySelector(".kint-microtime-lap");if(!i)continue;let r=s.dataset.kintMicrotimeGroup,o=parseFloat(i.textContent),l=parseFloat(s.querySelector(".kint-microtime-avg").textContent);t[r]??={min:o,max:o,avg:l},t[r].min>o&&(t[r].min=o),t[r].max<o&&(t[r].max=o),t[r].avg=l}for(let s of e){let i=s.querySelector(".kint-microtime-lap");if(!i)continue;let r=parseFloat(i.textContent),o=t[s.dataset.kintMicrotimeGroup];if(s.querySelector(".kint-microtime-avg").textContent=o.avg,!(r===o.min&&r===o.max))if(s.classList.add("kint-microtime-js"),r>o.avg){let l=(r-o.avg)/(o.max-o.avg);i.style.background="hsl("+(40-40*l)+", 100%, 65%)"}else{let l=0;o.avg!==o.min&&(l=(o.avg-r)/(o.avg-o.min)),i.style.background="hsl("+(40+80*l)+", 100%, 65%)"}}}};var U=Symbol(),h=class n{static#e=null;#t;#s=[];#i=new Set;static init(t){return n.#e??=new n(t,U),n.#e.#n(),n.#e.runOnLoad(n.#r),n.#e}get window(){return this.#t}constructor(t,e){if(U!==e)throw new Error("Kint constructor is private. Use Kint.init()");if(!(t instanceof Window))throw new Error("Invalid argument to Kint.init()");this.#t=t,this.runOnInit(this.#o.bind(this)),new y(this),new a(this),new w(this)}runOnLoad(t){if(this.#t.document.readyState==="complete")try{t()}catch{}else this.#t.addEventListener("load",t)}runOnInit(t){this.#s.push(t)}#n(){this.#t.document.currentScript&&(this.#i.add(E(window.document.currentScript)),window.document.currentScript.remove())}#o(){for(let t of this.#i.keys())for(let e of this.#t.document.querySelectorAll(t))e.remove()}static#r(){for(let t of n.#e.#s)t()}};window.Kint||(window.Kint=h);window.Kint.init(window);})();
+</script><style class="kint-rich-style">.kint-rich{--spacing: 4px;--nav-size: 15px;--backdrop-color: rgba(255, 255, 255, 0.9);--main-background: #e0eaef;--secondary-background: #c1d4df;--text-color: #1d1e1e;--variable-name-color: #1d1e1e;--variable-type-color: #0092db;--variable-type-color-hover: #5cb730;--border-color: #b6cedb;--border-color-hover: #0092db;--border: 1px solid var(--border-color);--foldout-max-size: calc(100vh - 100px);--foldout-zindex: 999999;--caret-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 150'><g stroke-width='2' fill='%23FFF'><path d='M1 1h28v28H1zm5 14h18m-9 9V6M1 61h28v28H1zm5 14h18' stroke='%23379'/><path d='M1 31h28v28H1zm5 14h18m-9 9V36M1 91h28v28H1zm5 14h18' stroke='%235A3'/><path d='M1 121h28v28H1zm5 5l18 18m-18 0l18-18' stroke='%23CCC'/></g></svg>");--ap-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><g stroke='%23000' fill='transparent'><path d='M2 8h3m3 3v3M8 2v3m3 3h3M3 8' stroke-width='2' stroke-linecap='round'/><circle stroke-width='1.5' r='4.5' cx='8' cy='8'/></g></svg>");--folder-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M2 2h4l2 2h6v9H2V2h2' stroke-width='2' stroke='%23000' fill='transparent' stroke-linejoin='round'/></svg>");--search-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><g stroke='%23000' fill='transparent'><path d='M2 14l3-3' stroke-linecap='round' stroke-width='3'/><circle stroke-width='2' r='5' cx='9' cy='7'/></g></svg>");font-size:13px;overflow-x:auto;white-space:nowrap;background:var(--backdrop-color);direction:ltr;contain:content}.kint-rich.kint-folder{position:fixed;bottom:0;left:0;right:0;z-index:var(--foldout-zindex);width:100%;margin:0;display:block}.kint-rich.kint-folder dd.kint-foldout{max-height:var(--foldout-max-size);padding-right:calc(var(--spacing)*2);overflow-y:scroll;display:none}.kint-rich.kint-folder dd.kint-foldout.kint-show{display:block}.kint-rich::selection{background:var(--border-color-hover);color:var(--text-color)}.kint-rich .kint-focused{box-shadow:0 0 3px 3px var(--variable-type-color-hover)}.kint-rich .kint-focused.kint-weak-focus{box-shadow:0 0 3px 1px color-mix(in srgb, var(--variable-type-color-hover) 50%, transparent)}.kint-rich,.kint-rich::before,.kint-rich::after,.kint-rich *,.kint-rich *::before,.kint-rich *::after{box-sizing:border-box;border-radius:0;color:var(--text-color);float:none !important;font-family:Consolas,Menlo,Monaco,Lucida Console,Liberation Mono,DejaVu Sans Mono,Bitstream Vera Sans Mono,Courier New,monospace,serif;line-height:15px;margin:0;padding:0;text-align:left}.kint-rich{margin:calc(var(--spacing)*2) 0}.kint-rich dt,.kint-rich dl{width:auto}.kint-rich dt,.kint-rich div.access-path{background:var(--main-background);border:var(--border);color:var(--text-color);display:block;font-weight:bold;list-style:none outside none;overflow:auto;padding:var(--spacing)}.kint-rich dt:hover,.kint-rich div.access-path:hover{border-color:var(--border-color-hover)}.kint-rich>dl dl{padding:0 0 0 calc(var(--spacing)*3)}.kint-rich dt.kint-parent>nav,.kint-rich>footer>nav{background:var(--caret-image) no-repeat scroll 0 0/var(--nav-size) 75px rgba(0,0,0,0);cursor:pointer;display:inline-block;height:var(--nav-size);width:var(--nav-size);margin-right:3px;vertical-align:middle}.kint-rich dt.kint-parent:hover>nav,.kint-rich>footer>nav:hover{background-position:0 25%}.kint-rich dt.kint-parent.kint-show>nav,.kint-rich>footer.kint-show>nav{background-position:0 50%}.kint-rich dt.kint-parent.kint-show:hover>nav,.kint-rich>footer.kint-show>nav:hover{background-position:0 75%}.kint-rich dt.kint-parent.kint-locked>nav{background-position:0 100%}.kint-rich dt.kint-parent+dd{display:none;border-left:1px dashed var(--border-color);contain:strict}.kint-rich dt.kint-parent.kint-show+dd{display:block;contain:content}.kint-rich var,.kint-rich var a{color:var(--variable-type-color);font-style:normal}.kint-rich dt:hover var,.kint-rich dt:hover var a{color:var(--variable-type-color-hover)}.kint-rich dfn{font-style:normal;font-family:monospace;color:var(--variable-name-color)}.kint-rich pre{color:var(--text-color);margin:0 0 0 calc(var(--spacing)*3);padding:5px;overflow-y:hidden;border-top:0;border:var(--border);background:var(--main-background);display:block;word-break:normal}.kint-rich .kint-access-path-trigger,.kint-rich .kint-folder-trigger,.kint-rich .kint-search-trigger{background:color-mix(in srgb, var(--text-color) 80%, transparent);border-radius:3px;padding:2px;height:var(--nav-size);width:var(--nav-size);font-size:var(--nav-size);margin-left:5px;font-weight:bold;text-align:center;line-height:1;float:right !important;cursor:pointer;position:relative;overflow:hidden}.kint-rich .kint-access-path-trigger::before,.kint-rich .kint-folder-trigger::before,.kint-rich .kint-search-trigger::before{display:block;content:"";width:100%;height:100%;background:var(--main-background);mask:center/contain no-repeat alpha}.kint-rich .kint-access-path-trigger:hover,.kint-rich .kint-folder-trigger:hover,.kint-rich .kint-search-trigger:hover{background:var(--main-background)}.kint-rich .kint-access-path-trigger:hover::before,.kint-rich .kint-folder-trigger:hover::before,.kint-rich .kint-search-trigger:hover::before{background:var(--text-color)}.kint-rich .kint-access-path-trigger::before{mask-image:var(--ap-image)}.kint-rich .kint-folder-trigger::before{mask-image:var(--folder-image)}.kint-rich .kint-search-trigger::before{mask-image:var(--search-image)}.kint-rich input.kint-search{display:none;border:var(--border);border-top-width:0;border-bottom-width:0;padding:var(--spacing);float:right !important;margin:calc(var(--spacing)*-1) 0;color:var(--variable-name-color);background:var(--secondary-background);height:calc(var(--nav-size) + var(--spacing)*2);width:calc(var(--nav-size)*10);position:relative;z-index:100}.kint-rich input.kint-search.kint-show{display:block}.kint-rich .kint-search-root ul.kint-tabs>li:not(.kint-search-match){background:var(--secondary-background);filter:saturate(0);opacity:.5}.kint-rich .kint-search-root dl:not(.kint-search-match){opacity:.5}.kint-rich .kint-search-root dl:not(.kint-search-match)>dt{background:var(--main-background);filter:saturate(0)}.kint-rich .kint-search-root dl:not(.kint-search-match) dl,.kint-rich .kint-search-root dl:not(.kint-search-match) ul.kint-tabs>li:not(.kint-search-match){opacity:1}.kint-rich div.access-path{background:var(--secondary-background);display:none;margin-top:5px;padding:4px;white-space:pre}.kint-rich div.access-path.kint-show{display:block}.kint-rich footer{padding:0 3px 3px;font-size:9px;background:rgba(0,0,0,0)}.kint-rich footer>.kint-folder-trigger{background:rgba(0,0,0,0)}.kint-rich footer>.kint-folder-trigger::before{background:var(--text-color)}.kint-rich footer nav{height:10px;width:10px;background-size:10px 50px}.kint-rich footer>ol{display:none;margin-left:32px}.kint-rich footer.kint-show>ol{display:block}.kint-rich a{color:var(--text-color);text-shadow:none;text-decoration:underline}.kint-rich a:hover{color:var(--variable-name-color);border-bottom:1px dotted var(--variable-name-color)}.kint-rich ul{list-style:none;padding-left:calc(var(--spacing)*3)}.kint-rich ul:not(.kint-tabs) li{border-left:1px dashed var(--border-color)}.kint-rich ul:not(.kint-tabs) li>dl{border-left:none}.kint-rich ul.kint-tabs{margin:0 0 0 calc(var(--spacing)*3);padding-left:0;background:var(--main-background);border:var(--border);border-top:0}.kint-rich ul.kint-tabs>li{background:var(--secondary-background);border:var(--border);cursor:pointer;display:inline-block;height:calc(var(--spacing)*6);margin:calc(var(--spacing)/2);padding:0 calc(2px + var(--spacing)*2.5);vertical-align:top}.kint-rich ul.kint-tabs>li:hover,.kint-rich ul.kint-tabs>li.kint-active-tab:hover{border-color:var(--border-color-hover);color:var(--variable-type-color-hover)}.kint-rich ul.kint-tabs>li.kint-active-tab{background:var(--main-background);border-top:0;margin-top:-1px;height:27px;line-height:24px}.kint-rich ul.kint-tabs>li:not(.kint-active-tab){line-height:calc(var(--spacing)*5)}.kint-rich ul.kint-tabs li+li{margin-left:0}.kint-rich ul.kint-tab-contents>li{display:none;contain:strict}.kint-rich ul.kint-tab-contents>li.kint-show{display:block;contain:content}.kint-rich dt:hover+dd>ul>li.kint-active-tab{border-color:var(--border-color-hover);color:var(--variable-type-color-hover)}.kint-rich dt>.kint-color-preview{width:var(--nav-size);height:var(--nav-size);display:inline-block;vertical-align:middle;margin-left:10px;border:var(--border);background-color:#ccc;background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2 2"><path fill="%23FFF" d="M0 0h1v2h1V1H0z"/></svg>');background-size:min(20px,100%)}.kint-rich dt>.kint-color-preview:hover{border-color:var(--border-color-hover)}.kint-rich dt>.kint-color-preview>div{width:100%;height:100%}.kint-rich table{border-collapse:collapse;empty-cells:show;border-spacing:0}.kint-rich table *{font-size:12px}.kint-rich table dt{background:none;padding:calc(var(--spacing)/2)}.kint-rich table dt .kint-parent{min-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kint-rich table td,.kint-rich table th{border:var(--border);padding:calc(var(--spacing)/2);vertical-align:center}.kint-rich table th{cursor:alias}.kint-rich table td:first-child,.kint-rich table th{font-weight:bold;background:var(--secondary-background);color:var(--variable-name-color)}.kint-rich table td{background:var(--main-background);white-space:pre}.kint-rich table td>dl{padding:0}.kint-rich table pre{border-top:0;border-right:0}.kint-rich table thead th:first-child{background:none;border:0}.kint-rich table tr:hover>td{box-shadow:0 0 1px 0 var(--border-color-hover) inset}.kint-rich table tr:hover var{color:var(--variable-type-color-hover)}.kint-rich table ul.kint-tabs li.kint-active-tab{height:20px;line-height:17px}.kint-rich pre.kint-source{margin-left:-1px}.kint-rich pre.kint-source[data-kint-filename]:before{display:block;content:attr(data-kint-filename);margin-bottom:var(--spacing);padding-bottom:var(--spacing);border-bottom:1px solid var(--secondary-background)}.kint-rich pre.kint-source>div:before{display:inline-block;content:counter(kint-l);counter-increment:kint-l;border-right:1px solid var(--border-color-hover);padding-right:calc(var(--spacing)*2);margin-right:calc(var(--spacing)*2)}.kint-rich pre.kint-source>div.kint-highlight{background:var(--secondary-background)}.kint-rich .kint-microtime-js .kint-microtime-lap{text-shadow:-1px 0 var(--border-color-hover),0 1px var(--border-color-hover),1px 0 var(--border-color-hover),0 -1px var(--border-color-hover);color:var(--main-background);font-weight:bold}.kint-rich{--main-background: #f8f8f8;--secondary-background: #f8f8f8;--variable-type-color: #06f;--variable-type-color-hover: #f00;--border-color: #d7d7d7;--border-color-hover: #aaa;--alternative-background: #fff;--highlight-color: #cfc;--caret-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 150'><path d='M6 7h18l-9 15zm0 30h18l-9 15zm0 45h18l-9-15zm0 30h18l-9-15zm0 12l18 18m-18 0l18-18' fill='%23555'/><path d='M6 126l18 18m-18 0l18-18' stroke-width='2' stroke='%23555'/></svg>")}.kint-rich .kint-focused{box-shadow:0 0 3px 2px var(--variable-type-color-hover)}.kint-rich dt{font-weight:normal}.kint-rich dt.kint-parent{margin-top:4px}.kint-rich dl dl{margin-top:4px;padding-left:25px;border-left:none}.kint-rich>dl>dt{background:var(--secondary-background)}.kint-rich ul{margin:0;padding-left:0}.kint-rich ul:not(.kint-tabs)>li{border-left:0}.kint-rich ul.kint-tabs{background:var(--secondary-background);border:var(--border);border-width:0 1px 1px 1px;padding:4px 0 0 12px;margin-left:-1px;margin-top:-1px}.kint-rich ul.kint-tabs li,.kint-rich ul.kint-tabs li+li{margin:0 0 0 4px}.kint-rich ul.kint-tabs li{border-bottom-width:0;height:calc(var(--spacing)*6 + 1px)}.kint-rich ul.kint-tabs li:first-child{margin-left:0}.kint-rich ul.kint-tabs li.kint-active-tab{border-top:var(--border);background:var(--alternative-background);font-weight:bold;padding-top:0;border-bottom:1px solid var(--alternative-background) !important;margin-bottom:-1px}.kint-rich ul.kint-tabs li.kint-active-tab:hover{border-bottom:1px solid var(--alternative-background)}.kint-rich ul>li>pre{border:var(--border)}.kint-rich dt:hover+dd>ul{border-color:var(--border-color-hover)}.kint-rich pre{background:var(--alternative-background);margin-top:4px;margin-left:25px}.kint-rich .kint-source{margin-left:-1px}.kint-rich .kint-source .kint-highlight{background:var(--highlight-color)}.kint-rich .kint-parent.kint-show>.kint-search{border-bottom-width:1px}.kint-rich table td{background:var(--alternative-background)}.kint-rich table td>dl{padding:0;margin:0}.kint-rich table td>dl>dt.kint-parent{margin:0}.kint-rich table td:first-child,.kint-rich table td,.kint-rich table th{padding:2px 4px}.kint-rich table dd,.kint-rich table dt{background:var(--alternative-background)}.kint-rich table tr:hover>td{box-shadow:none;background:var(--highlight-color)}
+</style>
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ABP News Hindi — ताजा ख़बरें, Breaking Hindi News, हिंदी समाचार</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta name="description" content="Newz Label Hindi — ताजा ख़बरें, Breaking Hindi News, हिंदी समाचार" />
+  <title>Newz Label Hindi — ताजा ख़बरें, Breaking Hindi News, हिंदी समाचार</title>
+      <link rel="icon" href="/uploads/favicon_1797241272.jpeg" />
+    <link rel="stylesheet" href="/styles.css" />
+  <style>
+    :root {
+      --theme-color: #f00000;
+      --dark-red: #f00000;
+      --logo-color: #f00000;
+      --category-label: #f00000;
+      --explore-color: #f00000;
+      --budget-video-bg: #4b0505;
+      --dark-brown: #4b0505;
+      --footer-bg: #0f0f0f;
+    }
+    .top-utility-bar {
+      background-color: #4b0505;
+      color: #ffffff;
+    }
+    .site-header {
+      background-color: #ffffff;
+      color: #2d2d2d;
+    }
+    .site-header .nav-link,
+    .site-header #explore,
+    .site-header #more_category,
+    .site-header .brand-sub {
+      color: #2d2d2d;
+    }
+    .site-footer {
+      background-color: #0f0f0f;
+      color: #ffffff;
+    }
+  </style>
 </head>
 <body>
   <!-- Top Utility Bar -->
@@ -15,9 +52,10 @@
           <span class="live-dot" aria-hidden="true"></span>
           <span data-i18n="liveTv">लाइव टीवी</span>
         </button>
-        <span class="utility-date" id="current-date-label">रविवार, 13 दिसंबर 2026</span>
+        <span class="utility-date" id="current-date-label">सोमवार, 14 दिसंबर 2026</span>
       </div>
       <div class="utility-right">
+        <a href="/admin" style="color:inherit;font-size:12px;font-weight:600;padding:4px 10px;border:1px solid rgba(255,255,255,0.35);border-radius:4px;">CMS Admin</a>
         <div class="language-select-wrap">
           <select id="language-select" aria-label="Language">
             <option value="hi" selected>हिन्दी</option>
@@ -32,43 +70,45 @@
     </div>
   </section>
 
-  <!-- Sticky Header -->
+  <!-- Sticky Header (Driven by Master Panel & Menus DB) -->
   <header class="site-header">
     <div class="header-inner">
       <div class="header-brand-group">
-        <a href="#top-stories" class="brand-logo" aria-label="ABP News Home">
-          <span class="brand-mark">abp</span>
-          <span class="brand-sub" data-i18n="brandSub">न्यूज़</span>
-        </a>
+        <a href="/" class="brand-logo" aria-label="Home">
+                                  <img src="/uploads/logo_1797240054.jpeg" alt="Newz Label" style="height:54px;width:auto;object-fit:contain;display:block;" />
+                  </a>
         <button id="explore" type="button" aria-expanded="false" aria-controls="explore-drawer">
-          <span aria-hidden="true">☰</span>
-          <span data-i18n="explore">एक्सप्लोरर</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:middle;flex-shrink:0;"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>          <span data-i18n="explore">एक्सप्लोरर</span>
         </button>
       </div>
 
       <nav class="primary-nav" aria-label="मुख्य श्रेणियाँ">
-        <button type="button" class="nav-link active" data-category="all" data-i18n="navHome">होम</button>
-        <button type="button" class="nav-link" data-category="देश" data-i18n="navIndia">देश</button>
-        <button type="button" class="nav-link" data-category="दुनिया" data-i18n="navWorld">दुनिया</button>
-        <a href="#live-video" class="nav-link" data-i18n="navVideo">वीडियो</a>
-        <button type="button" class="nav-link" data-category="खेल" data-i18n="navSports">खेल</button>
-        <button type="button" class="nav-link" data-category="बिज़नेस" data-i18n="navBusiness">बिज़नेस</button>
-        <a href="#games-section" class="nav-link" data-i18n="navGames">गेम्स</a>
-
-        <div class="more-dropdown-wrap">
-          <button id="more_category" type="button" aria-expanded="false" aria-controls="more-dropdown-menu">
-            <span data-i18n="more">अन्य</span>
-            <span aria-hidden="true">▾</span>
-          </button>
-          <div class="more-dropdown-menu" id="more-dropdown-menu" role="menu">
-            <button type="button" data-category="मनोरंजन" role="menuitem">मनोरंजन</button>
-            <button type="button" data-category="टेक्नोलॉजी" role="menuitem">टेक्नोलॉजी</button>
-            <button type="button" data-category="पर्यावरण" role="menuitem">पर्यावरण</button>
-            <button type="button" data-category="करियर" role="menuitem">करियर व शिक्षा</button>
-            <button type="button" data-category="पर्सनल फाइनेंस" role="menuitem">पर्सनल फाइनेंस</button>
+                              <button type="button" class="nav-link active" data-category="all">
+              होम            </button>
+                                        <button type="button" class="nav-link " data-category="desh">
+              देश            </button>
+                                        <button type="button" class="nav-link " data-category="duniya">
+              दुनिया            </button>
+                                        <a href="#live-video" class="nav-link">वीडियो</a>
+                                        <button type="button" class="nav-link " data-category="khel">
+              खेल            </button>
+                                        <button type="button" class="nav-link " data-category="business">
+              बिज़नेस            </button>
+                                        <a href="#games-section" class="nav-link">गेम्स</a>
+                  
+                  <div class="more-dropdown-wrap">
+            <button id="more_category" type="button" aria-expanded="false" aria-controls="more-dropdown-menu">
+              <span data-i18n="more">अन्य</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:middle;flex-shrink:0;"><polyline points="6 9 12 15 18 9"/></svg>            </button>
+            <div class="more-dropdown-menu" id="more-dropdown-menu" role="menu">
+                                                <button type="button" data-category="entertainment" role="menuitem">मनोरंजन</button>
+                                                                <button type="button" data-category="tech" role="menuitem">टेक्नोलॉजी</button>
+                                                                <button type="button" data-category="environment" role="menuitem">पर्यावरण</button>
+                                                                <button type="button" data-category="career" role="menuitem">करियर व शिक्षा</button>
+                                                                <button type="button" data-category="personal-finance" role="menuitem">पर्सनल फाइनेंस</button>
+                                          </div>
           </div>
-        </div>
-      </nav>
+              </nav>
     </div>
 
     <!-- Explore Drawer -->
@@ -78,89 +118,206 @@
           <h4>प्रमुख खबरें</h4>
           <ul>
             <li><button type="button" data-category="all">सभी ताजा समाचार</button></li>
-            <li><button type="button" data-category="देश">देश व राजनीति</button></li>
-            <li><button type="button" data-category="दुनिया">अंतरराष्ट्रीय</button></li>
-            <li><button type="button" data-category="खेल">खेल जगत</button></li>
-          </ul>
+                          <li><button type="button" data-category="desh">देश</button></li>
+                          <li><button type="button" data-category="duniya">दुनिया</button></li>
+                          <li><button type="button" data-category="khel">खेल</button></li>
+                          <li><button type="button" data-category="business">बिज़नेस</button></li>
+                      </ul>
         </div>
         <div class="explore-col">
           <h4>मल्टीमीडिया</h4>
           <ul>
-            <li><button type="button" id="drawer-live-tv">ABP लाइव टीवी</button></li>
+            <li><button type="button" id="drawer-live-tv">लाइव टीवी</button></li>
             <li><a href="#live-video">शॉर्ट वीडियो रील्स</a></li>
-            <li><a href="#live-video">बजट और विशेष चर्चा</a></li>
           </ul>
         </div>
         <div class="explore-col">
-          <h4>यूटिलिटी और बाज़ार</h4>
+          <h4>अन्य श्रेणियाँ</h4>
           <ul>
-            <li><button type="button" data-category="बिज़नेस">बिज़नेस और मार्केट</button></li>
-            <li><button type="button" data-category="पर्सनल फाइनेंस">पर्सनल फाइनेंस</button></li>
-            <li><button type="button" data-category="करियर">करियर व शिक्षा</button></li>
-          </ul>
+                          <li><button type="button" data-category="entertainment">मनोरंजन</button></li>
+                          <li><button type="button" data-category="tech">टेक्नोलॉजी</button></li>
+                          <li><button type="button" data-category="personal-finance">पर्सनल फाइनेंस</button></li>
+                          <li><button type="button" data-category="environment">पर्यावरण</button></li>
+                      </ul>
         </div>
         <div class="explore-col">
-          <h4>इंटरैक्टिव</h4>
+          <h4>इंटरैक्टिव &amp; CMS</h4>
           <ul>
             <li><a href="#games-section">Word Guess (दैनिक पहेली)</a></li>
             <li><a href="#poll-panel">जनमत पोल</a></li>
             <li><a href="#newsletter-section">ई-न्यूज़लेटर</a></li>
+            <li><a href="/admin">Admin CMS Panel</a></li>
           </ul>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- Breaking News Bar -->
+  <!-- Breaking News Bar (Continuous Running Marquee) -->
   <section class="breaking-bar" aria-label="ब्रेकिंग न्यूज़">
     <div class="breaking-inner">
       <span class="breaking-label" data-i18n="breaking">ब्रेकिंग न्यूज़</span>
-      <span class="breaking-text" id="breaking-ticker-text"></span>
-      <button type="button" class="ticker-next-btn" id="ticker-next-btn" aria-label="अगली ब्रेकिंग न्यूज़">अगली ›</button>
+      <div class="breaking-text" id="breaking-ticker-text">
+        <div class="breaking-marquee-track">
+                      <a href="/news/digital-infra-green-energy-policy" class="breaking-marquee-item">
+              <span>•</span>
+              <span>डिजिटल बुनियादी ढांचे और हरित ऊर्जा निवेश के लिए नई राष्ट्रीय नीति का ऐलान</span>
+            </a>
+                      <a href="/news/banking-it-stocks-rally" class="breaking-marquee-item">
+              <span>•</span>
+              <span>बैंकिंग और आईटी शेयरों में खरीदारी से घरेलू बाज़ार में सकारात्मक बढ़त</span>
+            </a>
+                      <a href="/news/aqi-update-metro-cities" class="breaking-marquee-item">
+              <span>•</span>
+              <span>प्रमुख महानगरों में वायु गुणवत्ता सूचकांक (AQI) की ताज़ा स्थिति और सुधार के उपाय</span>
+            </a>
+                      <a href="/news/digital-infra-green-energy-policy" class="breaking-marquee-item">
+              <span>•</span>
+              <span>डिजिटल बुनियादी ढांचे और हरित ऊर्जा निवेश के लिए नई राष्ट्रीय नीति का ऐलान</span>
+            </a>
+                      <a href="/news/banking-it-stocks-rally" class="breaking-marquee-item">
+              <span>•</span>
+              <span>बैंकिंग और आईटी शेयरों में खरीदारी से घरेलू बाज़ार में सकारात्मक बढ़त</span>
+            </a>
+                      <a href="/news/aqi-update-metro-cities" class="breaking-marquee-item">
+              <span>•</span>
+              <span>प्रमुख महानगरों में वायु गुणवत्ता सूचकांक (AQI) की ताज़ा स्थिति और सुधार के उपाय</span>
+            </a>
+                  </div>
+      </div>
     </div>
   </section>
 
   <!-- Main Content -->
   <main class="page-main">
-    <!-- Interactive Category Filter Strip -->
+    <!-- Category Filter Strip -->
     <section class="category-filter-bar" id="category-filter-bar" aria-label="श्रेणी फ़िल्टर">
       <button type="button" class="filter-pill active" data-category="all">सभी खबरें</button>
-      <button type="button" class="filter-pill" data-category="देश">देश</button>
-      <button type="button" class="filter-pill" data-category="बिज़नेस">बिज़नेस</button>
-      <button type="button" class="filter-pill" data-category="खेल">खेल</button>
-      <button type="button" class="filter-pill" data-category="मनोरंजन">मनोरंजन</button>
-      <button type="button" class="filter-pill" data-category="टेक्नोलॉजी">टेक्नोलॉजी</button>
-      <button type="button" class="filter-pill" data-category="पर्सनल फाइनेंस">पर्सनल फाइनेंस</button>
-      <button type="button" class="filter-pill" data-category="पर्यावरण">पर्यावरण</button>
-      <button type="button" class="filter-pill" data-category="करियर">करियर</button>
-    </section>
+              <button type="button" class="filter-pill" data-category="desh">देश</button>
+              <button type="button" class="filter-pill" data-category="duniya">दुनिया</button>
+              <button type="button" class="filter-pill" data-category="khel">खेल</button>
+              <button type="button" class="filter-pill" data-category="business">बिज़नेस</button>
+              <button type="button" class="filter-pill" data-category="entertainment">मनोरंजन</button>
+              <button type="button" class="filter-pill" data-category="tech">टेक्नोलॉजी</button>
+              <button type="button" class="filter-pill" data-category="personal-finance">पर्सनल फाइनेंस</button>
+              <button type="button" class="filter-pill" data-category="environment">पर्यावरण</button>
+              <button type="button" class="filter-pill" data-category="career">करियर</button>
+          </section>
 
-    <!-- Hero & Top Stories Section -->
+    <!-- Dynamic Ordered Homepage Sections (Managed & Shuffled from /admin/sections) -->
+                  <!-- Hero & Top Stories Section -->
     <section class="hero-grid" id="top-stories" aria-label="प्रमुख समाचार">
-      <article class="lead-card" id="lead-story-card" tabindex="0" role="button">
-        <div class="lead-media">
-          <span class="lead-category-pill" data-i18n="leadBadge">बड़ी ख़बर</span>
-          <div>
-            <span class="story-meta" style="color: rgba(255,255,255,0.85);">
-              <span>नई दिल्ली</span> • <span>12 मिनट पहले</span>
-            </span>
+                    <div class="lead-card" id="hero-slider-card">
+          <div class="hero-slider-viewport">
+            <button type="button" class="hero-nav-btn hero-nav-prev" id="hero-prev-btn" aria-label="पिछली बड़ी ख़बर"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:middle;flex-shrink:0;"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></button>
+            <button type="button" class="hero-nav-btn hero-nav-next" id="hero-next-btn" aria-label="अगली बड़ी ख़बर"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:middle;flex-shrink:0;"><polyline points="9 18 15 12 9 6"/></svg></button>
+            <div class="hero-dots" id="hero-dots">
+                              <button type="button" class="hero-dot active" data-hero-dot="0" aria-label="Slide 1"></button>
+                              <button type="button" class="hero-dot " data-hero-dot="1" aria-label="Slide 2"></button>
+                              <button type="button" class="hero-dot " data-hero-dot="2" aria-label="Slide 3"></button>
+                              <button type="button" class="hero-dot " data-hero-dot="3" aria-label="Slide 4"></button>
+                              <button type="button" class="hero-dot " data-hero-dot="4" aria-label="Slide 5"></button>
+                          </div>
+            <div class="hero-slider-track" id="hero-slider-track">
+                                              <a href="/news/digital-infra-green-energy-policy" class="hero-slide">
+                  <div class="lead-media" style="background: url('/uploads/articles/news-infra.jpg') center/cover no-repeat;">
+                    <span class="lead-category-pill" data-i18n="leadBadge">बड़ी ख़बर</span>
+                    <div style="background:rgba(0,0,0,0.45);padding:4px 10px;border-radius:4px;">
+                      <span class="story-meta" style="color: #fff;">
+                        <span>नई दिल्ली</span> • <span>ताजा</span>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="lead-body">
+                    <h1 class="lead-title">डिजिटल बुनियादी ढांचे और हरित ऊर्जा निवेश के लिए नई राष्ट्रीय नीति का ऐलान</h1>
+                    <p class="lead-summary">राजधानी में आयोजित उच्च-स्तरीय बैठक के बाद औद्योगिक गलियारों, सेमीकंडक्टर विनिर्माण और स्वच्छ ऊर्जा परियोजनाओं के लिए समयबद्ध रोडमैप जारी किया गया।</p>
+                    <div class="story-meta">
+                      <span>ABP न्यूज़ ब्यूरो</span>
+                      <span>•</span>
+                      <span>देश</span>
+                    </div>
+                  </div>
+                </a>
+                                              <a href="/news/global-energy-summit-clean-tech" class="hero-slide">
+                  <div class="lead-media" style="background: url('/uploads/articles/news-infra.jpg') center/cover no-repeat;">
+                    <span class="lead-category-pill" data-i18n="leadBadge">दुनिया</span>
+                    <div style="background:rgba(0,0,0,0.45);padding:4px 10px;border-radius:4px;">
+                      <span class="story-meta" style="color: #fff;">
+                        <span>जिनेवा</span> • <span>ताजा</span>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="lead-body">
+                    <h1 class="lead-title">वैश्विक ऊर्जा शिखर सम्मेलन में स्वच्छ तकनीक साझेदारी पर प्रमुख देशों की सहमति</h1>
+                    <p class="lead-summary">सम्मेलन में ग्रिड आधुनिकीकरण और बैटरी स्टोरेज रिसर्च में संयुक्त निवेश बढ़ाने पर जोर दिया गया।</p>
+                    <div class="story-meta">
+                      <span>विश्व डेस्क</span>
+                      <span>•</span>
+                      <span>दुनिया</span>
+                    </div>
+                  </div>
+                </a>
+                                              <a href="/news/ai-regional-language-tools-launch" class="hero-slide">
+                  <div class="lead-media" style="background: url('/uploads/articles/news-tech.jpg') center/cover no-repeat;">
+                    <span class="lead-category-pill" data-i18n="leadBadge">टेक्नोलॉजी</span>
+                    <div style="background:rgba(0,0,0,0.45);padding:4px 10px;border-radius:4px;">
+                      <span class="story-meta" style="color: #fff;">
+                        <span>हैदराबाद</span> • <span>ताजा</span>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="lead-body">
+                    <h1 class="lead-title">एआई आधारित क्षेत्रीय भाषा अनुवाद उपकरणों के नए संस्करण लॉन्च</h1>
+                    <p class="lead-summary">नए वॉइस-टू-टेक्स्ट और रियल-टाइम ट्रांसलेशन मॉडल से भारतीय भाषाओं में डिजिटल सामग्री निर्माण आसान होगा।</p>
+                    <div class="story-meta">
+                      <span>टेक डेस्क</span>
+                      <span>•</span>
+                      <span>टेक्नोलॉजी</span>
+                    </div>
+                  </div>
+                </a>
+                                              <a href="/news/team-india-practice-session" class="hero-slide">
+                  <div class="lead-media" style="background: url('/uploads/articles/news-sports.jpg') center/cover no-repeat;">
+                    <span class="lead-category-pill" data-i18n="leadBadge">खेल</span>
+                    <div style="background:rgba(0,0,0,0.45);padding:4px 10px;border-radius:4px;">
+                      <span class="story-meta" style="color: #fff;">
+                        <span>बेंगलुरु</span> • <span>ताजा</span>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="lead-body">
+                    <h1 class="lead-title">टेस्ट सीरीज से पहले भारतीय टीम का अभ्यास सत्र, युवा गेंदबाजों पर खास नज़र</h1>
+                    <p class="lead-summary">टीम प्रबंधन ने नेट्स में स्विंग और बाउंस पर काम करने के लिए विशेष सत्र आयोजित किया।</p>
+                    <div class="story-meta">
+                      <span>स्पोर्ट्स डेस्क</span>
+                      <span>•</span>
+                      <span>खेल</span>
+                    </div>
+                  </div>
+                </a>
+                                              <a href="/news/banking-it-stocks-rally" class="hero-slide">
+                  <div class="lead-media" style="background: url('/uploads/articles/news-business.jpg') center/cover no-repeat;">
+                    <span class="lead-category-pill" data-i18n="leadBadge">बिज़नेस</span>
+                    <div style="background:rgba(0,0,0,0.45);padding:4px 10px;border-radius:4px;">
+                      <span class="story-meta" style="color: #fff;">
+                        <span>मुंबई</span> • <span>ताजा</span>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="lead-body">
+                    <h1 class="lead-title">बैंकिंग और आईटी शेयरों में खरीदारी से घरेलू बाज़ार में सकारात्मक बढ़त</h1>
+                    <p class="lead-summary">विदेशी निवेशकों की लिवाली और तिमाही नतीजों की उम्मीदों से प्रमुख सूचकांकों में मजबूती दर्ज की गई।</p>
+                    <div class="story-meta">
+                      <span>मार्केट डेस्क</span>
+                      <span>•</span>
+                      <span>बिज़नेस</span>
+                    </div>
+                  </div>
+                </a>
+                          </div>
           </div>
         </div>
-        <div class="lead-body">
-          <h1 class="lead-title">
-            डिजिटल बुनियादी ढांचे और हरित ऊर्जा निवेश के लिए नई राष्ट्रीय नीति का ऐलान
-          </h1>
-          <p class="lead-summary">
-            राजधानी में आयोजित उच्च-स्तरीय बैठक के बाद औद्योगिक गलियारों, सेमीकंडक्टर विनिर्माण और स्वच्छ ऊर्जा परियोजनाओं के लिए समयबद्ध रोडमैप जारी किया गया।
-          </p>
-          <div class="story-meta">
-            <span>ABP न्यूज़ ब्यूरो</span>
-            <span>•</span>
-            <span>3 मिनट पढ़ें</span>
-          </div>
-        </div>
-      </article>
-
+      
       <aside class="side-stories" aria-label="ताजा ख़बरें">
         <div class="section-header-bar">
           <h2 class="subheading section-title-accent">
@@ -169,11 +326,40 @@
           </h2>
           <button type="button" id="reset-category-btn" style="border:none;background:none;font-size:12px;color:var(--theme-color);font-weight:600;">सभी देखें</button>
         </div>
-        <div id="side-stories-list"></div>
+        <div id="side-stories-list">
+                                <a href="/news/global-energy-summit-clean-tech" class="compact-story">
+                              <img src="/uploads/articles/news-infra.jpg" alt="वैश्विक ऊर्जा शिखर सम्मेलन में स्वच्छ तकनीक साझेदारी पर प्रमुख देशों की सहमति" class="compact-thumb" style="object-fit:cover;" />
+                            <div>
+                <div class="compact-title">वैश्विक ऊर्जा शिखर सम्मेलन में स्वच्छ तकनीक साझेदारी पर प्रमुख देशों की सहमति</div>
+                <div class="story-meta">जिनेवा</div>
+              </div>
+            </a>
+                      <a href="/news/ai-regional-language-tools-launch" class="compact-story">
+                              <img src="/uploads/articles/news-tech.jpg" alt="एआई आधारित क्षेत्रीय भाषा अनुवाद उपकरणों के नए संस्करण लॉन्च" class="compact-thumb" style="object-fit:cover;" />
+                            <div>
+                <div class="compact-title">एआई आधारित क्षेत्रीय भाषा अनुवाद उपकरणों के नए संस्करण लॉन्च</div>
+                <div class="story-meta">हैदराबाद</div>
+              </div>
+            </a>
+                      <a href="/news/team-india-practice-session" class="compact-story">
+                              <img src="/uploads/articles/news-sports.jpg" alt="टेस्ट सीरीज से पहले भारतीय टीम का अभ्यास सत्र, युवा गेंदबाजों पर खास नज़र" class="compact-thumb" style="object-fit:cover;" />
+                            <div>
+                <div class="compact-title">टेस्ट सीरीज से पहले भारतीय टीम का अभ्यास सत्र, युवा गेंदबाजों पर खास नज़र</div>
+                <div class="story-meta">बेंगलुरु</div>
+              </div>
+            </a>
+                      <a href="/news/banking-it-stocks-rally" class="compact-story">
+                              <img src="/uploads/articles/news-business.jpg" alt="बैंकिंग और आईटी शेयरों में खरीदारी से घरेलू बाज़ार में सकारात्मक बढ़त" class="compact-thumb" style="object-fit:cover;" />
+                            <div>
+                <div class="compact-title">बैंकिंग और आईटी शेयरों में खरीदारी से घरेलू बाज़ार में सकारात्मक बढ़त</div>
+                <div class="story-meta">मुंबई</div>
+              </div>
+            </a>
+                  </div>
       </aside>
     </section>
 
-    <!-- Dark Video Reel Section -->
+                        <!-- Dark Video Reel Section -->
     <section class="video-section" id="live-video" aria-label="ABP वीडियो रील्स">
       <div class="video-header">
         <h2>
@@ -181,15 +367,14 @@
           <span data-i18n="videoHeading">वीडियो न्यूज़</span>
         </h2>
         <div class="video-controls">
-          <div class="swiper-button swiper-prev-button" id="video-prev-btn" role="button" tabindex="0" aria-label="पिछला वीडियो">◀</div>
-          <div class="swiper-button swiper-next-button" id="video-next-btn" role="button" tabindex="0" aria-label="अगला वीडियो">▶</div>
+          <div class="swiper-button swiper-prev-button" id="video-prev-btn" role="button" tabindex="0" aria-label="पिछला वीडियो"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:middle;flex-shrink:0;"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></div>
+          <div class="swiper-button swiper-next-button" id="video-next-btn" role="button" tabindex="0" aria-label="अगला वीडियो"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:middle;flex-shrink:0;"><polyline points="9 18 15 12 9 6"/></svg></div>
         </div>
       </div>
-
       <div class="video-carousel" id="video-carousel"></div>
     </section>
 
-    <!-- Middle Split: Category News + Interactive Sidebar -->
+                        <!-- Middle Split: Category News + Interactive Sidebar -->
     <section class="middle-split" id="category-news" aria-label="श्रेणी समाचार और गेम्स">
       <div id="taboola-below-category-thumbnails-pl1">
         <div class="section-header-bar">
@@ -199,7 +384,6 @@
           </h2>
           <span id="category-count-badge" style="font-size:12px;color:var(--gray-color);font-weight:600;"></span>
         </div>
-
         <div class="category-cards-grid" id="category-cards-grid"></div>
       </div>
 
@@ -213,10 +397,9 @@
               <span data-i18n="gamesTitle">डेली गेम्स</span>
             </h3>
           </div>
-
           <a href="#word-guess" class="mw-card" id="open-word-guess">
             <div class="mw-card-art art-word">
-              <span>DEC 13</span>
+              <span>DEC 14</span>
               <div class="mw-art-tiles" aria-hidden="true">
                 <span class="mw-art-tile gold">W</span>
                 <span class="mw-art-tile">O</span>
@@ -227,27 +410,27 @@
               </div>
             </div>
             <div class="mw-card-content">
-              <span class="mw-card-date">DEC 13</span>
+              <span class="mw-card-date">DEC 14</span>
               <span class="mw-card-title">Word Guess</span>
-              <span class="mw-card-desc">Six tries to crack today's five-letter word.</span>
+              <span class="mw-card-desc">Six tries to crack today&#039;s five-letter word.</span>
               <span class="mw-play-btn">PLAY</span>
             </div>
           </a>
         </div>
 
         <!-- Quick Poll Widget -->
-        <div class="poll-panel" id="poll-panel" aria-label="जनमत पोल">
-          <div class="section-header-bar">
-            <h3 class="section-title-accent">
-              <span class="section-dot" aria-hidden="true"></span>
-              <span data-i18n="pollTitle">आज का सवाल</span>
-            </h3>
+                  <div class="poll-panel" id="poll-panel" aria-label="जनमत पोल">
+            <div class="section-header-bar">
+              <h3 class="section-title-accent">
+                <span class="section-dot" aria-hidden="true"></span>
+                <span data-i18n="pollTitle">आज का सवाल</span>
+              </h3>
+            </div>
+            <p class="poll-question">क्या डिजिटल भुगतान और हरित ऊर्जा निवेश से 2027 में तेज़ आर्थिक विकास होगा?</p>
+            <div class="poll-options" id="poll-options"></div>
+            <div id="poll-total-votes" style="font-size:11px;color:var(--gray-color);"></div>
           </div>
-          <p class="poll-question">क्या डिजिटल भुगतान और हरित ऊर्जा निवेश से 2027 में तेज़ आर्थिक विकास होगा?</p>
-          <div class="poll-options" id="poll-options"></div>
-          <div id="poll-total-votes" style="font-size:11px;color:var(--gray-color);">कुल वोट: 1,420</div>
-        </div>
-
+        
         <!-- Live Updates Timeline -->
         <div class="timeline-panel" aria-label="लाइव अपडेट्स">
           <div class="section-header-bar">
@@ -257,30 +440,114 @@
             </h3>
           </div>
           <ul class="timeline-list">
-            <li class="timeline-item">
-              <span class="timeline-time">16:25 IST</span>
-              कैबिनेट ब्रीफिंग में डिजिटल इंफ्रास्ट्रक्चर कोष के विस्तार की पुष्टि।
-            </li>
-            <li class="timeline-item">
-              <span class="timeline-time">15:50 IST</span>
-              सेंसेक्स 340 अंकों की बढ़त के साथ बंद होने की ओर।
-            </li>
-            <li class="timeline-item">
-              <span class="timeline-time">14:30 IST</span>
-              मौसम विभाग ने उत्तर भारत के 8 राज्यों के लिए कोहरे का येलो अलर्ट जारी किया।
-            </li>
-          </ul>
+                          <li class="timeline-item">
+                <span class="timeline-time">16:25 IST</span>
+                कैबिनेट ब्रीफिंग में डिजिटल इंफ्रास्ट्रक्चर कोष के विस्तार की पुष्टि।              </li>
+                          <li class="timeline-item">
+                <span class="timeline-time">15:50 IST</span>
+                सेंसेक्स 340 अंकों की बढ़त के साथ बंद होने की ओर।              </li>
+                          <li class="timeline-item">
+                <span class="timeline-time">14:30 IST</span>
+                मौसम विभाग ने उत्तर भारत के 8 राज्यों के लिए कोहरे का येलो अलर्ट जारी किया।              </li>
+                      </ul>
         </div>
       </aside>
     </section>
 
-    <!-- Newsletter Subscription Banner -->
+                                          <section class="category-section-block" data-section-id="5" aria-label="बिज़नेस और मार्केट">
+            <div class="section-header-bar">
+              <h2 class="section-title-accent">
+                <span class="section-dot" style="background-color:#8A6D3E;" aria-hidden="true"></span>
+                <span>बिज़नेस और मार्केट</span>
+              </h2>
+                              <button type="button" class="filter-pill" data-category="business" style="padding:4px 12px;font-size:12px;">सभी देखें</button>
+                          </div>
+            <div class="category-grid-3">
+                                              <a href="/news/banking-it-stocks-rally" class="news-card">
+                  <div class="news-card-img" style="background: url('/uploads/articles/news-business.jpg') center/cover no-repeat;">
+                    <span style="background:rgba(0,0,0,0.55);padding:2px 8px;border-radius:4px;">बिज़नेस</span>
+                  </div>
+                  <div class="news-card-body">
+                    <span class="news-card-tag" style="color:#8A6D3E;">बिज़नेस</span>
+                    <div class="news-card-title">बैंकिंग और आईटी शेयरों में खरीदारी से घरेलू बाज़ार में सकारात्मक बढ़त</div>
+                    <div class="story-meta">मुंबई • मार्केट डेस्क</div>
+                  </div>
+                </a>
+                          </div>
+          </section>
+        
+                                          <section class="category-section-block" data-section-id="4" aria-label="देश और दुनिया">
+            <div class="section-header-bar">
+              <h2 class="section-title-accent">
+                <span class="section-dot" style="background-color:#F00000;" aria-hidden="true"></span>
+                <span>देश और दुनिया</span>
+              </h2>
+                              <button type="button" class="filter-pill" data-category="desh" style="padding:4px 12px;font-size:12px;">सभी देखें</button>
+                          </div>
+            <div class="category-grid-3">
+                                              <a href="/news/digital-infra-green-energy-policy" class="news-card">
+                  <div class="news-card-img" style="background: url('/uploads/articles/news-infra.jpg') center/cover no-repeat;">
+                    <span style="background:rgba(0,0,0,0.55);padding:2px 8px;border-radius:4px;">देश</span>
+                  </div>
+                  <div class="news-card-body">
+                    <span class="news-card-tag" style="color:#F00000;">देश</span>
+                    <div class="news-card-title">डिजिटल बुनियादी ढांचे और हरित ऊर्जा निवेश के लिए नई राष्ट्रीय नीति का ऐलान</div>
+                    <div class="story-meta">नई दिल्ली • ABP न्यूज़ ब्यूरो</div>
+                  </div>
+                </a>
+                          </div>
+          </section>
+        
+                                          <section class="category-section-block" data-section-id="6" aria-label="खेल जगत">
+            <div class="section-header-bar">
+              <h2 class="section-title-accent">
+                <span class="section-dot" style="background-color:#6B4A42;" aria-hidden="true"></span>
+                <span>खेल जगत</span>
+              </h2>
+                              <button type="button" class="filter-pill" data-category="khel" style="padding:4px 12px;font-size:12px;">सभी देखें</button>
+                          </div>
+            <div class="category-grid-3">
+                                              <a href="/news/team-india-practice-session" class="news-card">
+                  <div class="news-card-img" style="background: url('/uploads/articles/news-sports.jpg') center/cover no-repeat;">
+                    <span style="background:rgba(0,0,0,0.55);padding:2px 8px;border-radius:4px;">खेल</span>
+                  </div>
+                  <div class="news-card-body">
+                    <span class="news-card-tag" style="color:#6B4A42;">खेल</span>
+                    <div class="news-card-title">टेस्ट सीरीज से पहले भारतीय टीम का अभ्यास सत्र, युवा गेंदबाजों पर खास नज़र</div>
+                    <div class="story-meta">बेंगलुरु • स्पोर्ट्स डेस्क</div>
+                  </div>
+                </a>
+                          </div>
+          </section>
+        
+                                          <section class="category-section-block" data-section-id="7" aria-label="मनोरंजन और टेक्नोलॉजी">
+            <div class="section-header-bar">
+              <h2 class="section-title-accent">
+                <span class="section-dot" style="background-color:#6622BB;" aria-hidden="true"></span>
+                <span>मनोरंजन और टेक्नोलॉजी</span>
+              </h2>
+                              <button type="button" class="filter-pill" data-category="entertainment" style="padding:4px 12px;font-size:12px;">सभी देखें</button>
+                          </div>
+            <div class="category-grid-3">
+                                              <a href="/news/weekend-box-office-collection" class="news-card">
+                  <div class="news-card-img" style="background: url('/uploads/articles/news-cinema.jpg') center/cover no-repeat;">
+                    <span style="background:rgba(0,0,0,0.55);padding:2px 8px;border-radius:4px;">मनोरंजन</span>
+                  </div>
+                  <div class="news-card-body">
+                    <span class="news-card-tag" style="color:#6622BB;">मनोरंजन</span>
+                    <div class="news-card-title">वीकेंड बॉक्स ऑफिस पर नई फिल्मों की शानदार शुरुआत, दर्शकों की सकारात्मक प्रतिक्रिया</div>
+                    <div class="story-meta">मुंबई • मनोरंजन डेस्क</div>
+                  </div>
+                </a>
+                          </div>
+          </section>
+        
+                        <!-- Newsletter Subscription Banner -->
     <section class="newsletter-banner" id="newsletter-section" aria-label="न्यूज़लेटर">
       <div>
-        <h3 style="color:var(--gudi-heading-color);" data-i18n="newsletterTitle">ABP डेली ब्रीफिंग</h3>
+        <h3 style="color:var(--gudi-heading-color);" data-i18n="newsletterTitle">Newz Label Hindi डेली ब्रीफिंग</h3>
         <p style="margin:4px 0 0;font-size:13px;color:var(--default-color);">
-          सुबह की सबसे बड़ी ख़बरें और विश्लेषण सीधे अपने इनबॉक्स में पाएं।
-        </p>
+          सुबह की सबसे बड़ी ख़बरें और विश्लेषण सीधे अपने इनबॉक्स में पाएं।        </p>
       </div>
       <form class="newsletter-form" id="newsletter-form">
         <input type="email" id="newsletter-email" placeholder="अपना ईमेल दर्ज करें" aria-label="ईमेल" required />
@@ -288,14 +555,14 @@
       </form>
       <div id="newsletter-feedback" style="width:100%;font-size:12px;font-weight:600;color:var(--default-category);"></div>
     </section>
-  </main>
+            </main>
 
   <!-- Word Guess Interactive Modal -->
   <div class="modal-backdrop" id="word-guess-modal" role="dialog" aria-modal="true" aria-labelledby="word-modal-heading">
     <div class="word-modal">
       <div class="modal-header-row">
         <h3 id="word-modal-heading">Word Guess — DEC 13</h3>
-        <button type="button" class="modal-close-btn" id="close-word-guess" aria-label="बंद करें">✕</button>
+        <button type="button" class="modal-close-btn" id="close-word-guess" aria-label="बंद करें"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:middle;flex-shrink:0;"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <div class="word-grid" id="word-grid"></div>
       <div class="word-input-row">
@@ -313,7 +580,7 @@
     <div class="article-modal">
       <div class="modal-header-row">
         <span class="news-card-tag" id="article-modal-tag"></span>
-        <button type="button" class="modal-close-btn" id="close-article-modal" aria-label="लेख बंद करें">✕</button>
+        <button type="button" class="modal-close-btn" id="close-article-modal" aria-label="लेख बंद करें"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:middle;flex-shrink:0;"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
       <div class="article-hero-banner" id="article-modal-banner">
         <span id="article-modal-meta" style="font-size:12px;opacity:0.9;"></span>
@@ -322,8 +589,8 @@
       <div class="article-body-copy" id="article-modal-body"></div>
       <div class="article-actions-bar">
         <div style="display:flex;gap:8px;">
-          <button type="button" class="action-chip-btn" id="article-like-btn">👍 पसंद (<span id="article-like-count">24</span>)</button>
-          <button type="button" class="action-chip-btn" id="article-copy-btn">🔗 लिंक कॉपी करें</button>
+          <button type="button" class="action-chip-btn" id="article-like-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:middle;flex-shrink:0;"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg> पसंद (<span id="article-like-count">0</span>)</button>
+          <button type="button" class="action-chip-btn" id="article-copy-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:middle;flex-shrink:0;"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> लिंक कॉपी करें</button>
         </div>
         <span id="article-copy-status" style="font-size:12px;color:var(--default-category);font-weight:600;"></span>
       </div>
@@ -334,44 +601,52 @@
   <div class="modal-backdrop" id="video-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
     <div class="video-modal">
       <div class="modal-header-row">
-        <h3 id="video-modal-title" style="color:var(--white-color);">ABP लाइव टीवी</h3>
-        <button type="button" class="modal-close-btn" id="close-video-modal" aria-label="वीडियो बंद करें">✕</button>
+        <h3 id="video-modal-title" style="color:var(--white-color);">लाइव टीवी</h3>
+        <button type="button" class="modal-close-btn" id="close-video-modal" aria-label="वीडियो बंद करें"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:middle;flex-shrink:0;"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
       </div>
-      <div class="video-stage">
-        <div class="play-circle" style="width:56px;height:56px;font-size:20px;">▶</div>
+      <div class="video-stage" id="video-player-stage">
+        <div class="play-circle" style="width:56px;height:56px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:middle;flex-shrink:0;"><polygon points="6 4 20 12 6 20 6 4" fill="currentColor" stroke="none"/></svg></div>
         <div id="video-stage-caption" style="font-size:14px;font-weight:600;text-align:center;padding:0 16px;">
-          ABP न्यूज़ लाइव स्ट्रीम सक्रिय है
-        </div>
+          Newz Label Hindi न्यूज़ लाइव स्ट्रीम सक्रिय है        </div>
         <div style="display:flex;gap:10px;">
-          <button type="button" class="video-repeat-pill" id="video-mute-btn">🔊 ऑडियो: चालू</button>
+          <button type="button" class="video-repeat-pill" id="video-mute-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:middle;flex-shrink:0;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg> ऑडियो: चालू</button>
           <button type="button" class="video-repeat-pill" id="video-quality-btn">HD 1080p</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Footer -->
+  <!-- Footer (Driven by Master Panel & Menus DB) -->
   <footer class="site-footer" id="footer">
     <div class="footer-inner">
       <div class="footer-top">
         <div class="brand-logo">
-          <span class="brand-mark">abp</span>
-          <span class="brand-sub" style="color: var(--white-color);">न्यूज़</span>
-        </div>
+                                  <img src="/uploads/logo_1797240054.jpeg" alt="Newz Label" style="height:46px;width:auto;object-fit:contain;display:block;" />
+                  </div>
         <div class="footer-links">
-          <a href="#top-stories">हमारे बारे में</a>
-          <a href="#newsletter-section">संपर्क करें</a>
-          <a href="#footer">गोपनीयता नीति</a>
-          <a href="#footer">नियम व शर्तें</a>
-          <a href="#live-video">लाइव टीवी</a>
-        </div>
+                      <a href="/page/about">हमारे बारे में</a>
+                      <a href="/page/contact">संपर्क करें</a>
+                      <a href="/page/privacy-policy">गोपनीयता नीति</a>
+                      <a href="/page/terms">नियम व शर्तें</a>
+                      <a href="/page/live-tv">लाइव टीवी</a>
+                  </div>
       </div>
       <div class="footer-bottom">
-        © 2026 ABP Network. All rights reserved.
-      </div>
+        © 2026 Newz Label Hindi. All rights reserved.      </div>
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <script>
+    window.ABP_CMS_DATA = {
+      articles: [{"id":"1","category_id":"1","title":"डिजिटल बुनियादी ढांचे और हरित ऊर्जा निवेश के लिए नई राष्ट्रीय नीति का ऐलान","slug":"digital-infra-green-energy-policy","summary":"राजधानी में आयोजित उच्च-स्तरीय बैठक के बाद औद्योगिक गलियारों, सेमीकंडक्टर विनिर्माण और स्वच्छ ऊर्जा परियोजनाओं के लिए समयबद्ध रोडमैप जारी किया गया।","body":"<p>राजधानी में आयोजित उच्च-स्तरीय बैठक के बाद औद्योगिक गलियारों, सेमीकंडक्टर विनिर्माण और स्वच्छ ऊर्जा परियोजनाओं के लिए समयबद्ध रोडमैप जारी किया गया।<\/p><p>नई नीति के तहत राज्यों के बीच डिजिटल कनेक्टिविटी को मजबूत करने, सौर ऊर्जा पार्कों के विस्तार और स्थानीय विनिर्माण को प्रोत्साहन देने के लिए विशेष फंड का प्रावधान किया गया है।<\/p>","author":"ABP न्यूज़ ब्यूरो","location_name":"नई दिल्ली","gradient_css":"linear-gradient(135deg, #3E6472, #12134c)","image_path":"\/uploads\/articles\/news-infra.jpg","is_lead":"1","is_breaking":"1","is_published":"1","likes":"42","created_at":"2026-12-14 13:51:20","category_name":"देश","category_slug":"desh","badge_color":"#F00000"},{"id":"9","category_id":"2","title":"वैश्विक ऊर्जा शिखर सम्मेलन में स्वच्छ तकनीक साझेदारी पर प्रमुख देशों की सहमति","slug":"global-energy-summit-clean-tech","summary":"सम्मेलन में ग्रिड आधुनिकीकरण और बैटरी स्टोरेज रिसर्च में संयुक्त निवेश बढ़ाने पर जोर दिया गया।","body":"सम्मेलन में ग्रिड आधुनिकीकरण और बैटरी स्टोरेज रिसर्च में संयुक्त निवेश बढ़ाने पर जोर दिया गया।","author":"विश्व डेस्क","location_name":"जिनेवा","gradient_css":"linear-gradient(135deg, #12134c, #0075A2)","image_path":"\/uploads\/articles\/news-infra.jpg","is_lead":"0","is_breaking":"0","is_published":"1","likes":"14","created_at":"2026-12-14 13:51:20","category_name":"दुनिया","category_slug":"duniya","badge_color":"#0075A2"},{"id":"8","category_id":"6","title":"एआई आधारित क्षेत्रीय भाषा अनुवाद उपकरणों के नए संस्करण लॉन्च","slug":"ai-regional-language-tools-launch","summary":"नए वॉइस-टू-टेक्स्ट और रियल-टाइम ट्रांसलेशन मॉडल से भारतीय भाषाओं में डिजिटल सामग्री निर्माण आसान होगा।","body":"नए वॉइस-टू-टेक्स्ट और रियल-टाइम ट्रांसलेशन मॉडल से भारतीय भाषाओं में डिजिटल सामग्री निर्माण और आसान होगा।","author":"टेक डेस्क","location_name":"हैदराबाद","gradient_css":"linear-gradient(135deg, #5C4A72, #12134c)","image_path":"\/uploads\/articles\/news-tech.jpg","is_lead":"0","is_breaking":"0","is_published":"1","likes":"18","created_at":"2026-12-14 13:51:20","category_name":"टेक्नोलॉजी","category_slug":"tech","badge_color":"#5C4A72"},{"id":"7","category_id":"3","title":"टेस्ट सीरीज से पहले भारतीय टीम का अभ्यास सत्र, युवा गेंदबाजों पर खास नज़र","slug":"team-india-practice-session","summary":"टीम प्रबंधन ने नेट्स में स्विंग और बाउंस पर काम करने के लिए विशेष सत्र आयोजित किया।","body":"टीम प्रबंधन ने नेट्स में स्विंग और बाउंस पर काम करने के लिए विशेष सत्र आयोजित किया।","author":"स्पोर्ट्स डेस्क","location_name":"बेंगलुरु","gradient_css":"linear-gradient(135deg, #6B4A42, #10044a)","image_path":"\/uploads\/articles\/news-sports.jpg","is_lead":"0","is_breaking":"0","is_published":"1","likes":"37","created_at":"2026-12-14 13:51:20","category_name":"खेल","category_slug":"khel","badge_color":"#6B4A42"},{"id":"6","category_id":"4","title":"बैंकिंग और आईटी शेयरों में खरीदारी से घरेलू बाज़ार में सकारात्मक बढ़त","slug":"banking-it-stocks-rally","summary":"विदेशी निवेशकों की लिवाली और तिमाही नतीजों की उम्मीदों से प्रमुख सूचकांकों में मजबूती दर्ज की गई।","body":"विदेशी निवेशकों की लिवाली और तिमाही नतीजों की उम्मीदों से प्रमुख सूचकांकों में मजबूती दर्ज की गई।","author":"मार्केट डेस्क","location_name":"मुंबई","gradient_css":"linear-gradient(135deg, #8A6D3E, #D95324)","image_path":"\/uploads\/articles\/news-business.jpg","is_lead":"0","is_breaking":"1","is_published":"1","likes":"22","created_at":"2026-12-14 13:51:20","category_name":"बिज़नेस","category_slug":"business","badge_color":"#8A6D3E"},{"id":"5","category_id":"5","title":"वीकेंड बॉक्स ऑफिस पर नई फिल्मों की शानदार शुरुआत, दर्शकों की सकारात्मक प्रतिक्रिया","slug":"weekend-box-office-collection","summary":"इस शुक्रवार रिलीज हुई पारिवारिक और थ्रिलर फिल्मों ने पहले दो दिनों में मजबूत कलेक्शन दर्ज किया है।","body":"इस शुक्रवार रिलीज हुई पारिवारिक और थ्रिलर फिल्मों ने पहले दो दिनों में मजबूत कलेक्शन दर्ज किया है।\n\nमल्टीप्लेक्स के साथ-साथ सिंगल स्क्रीन थिएटरों में भी दर्शकों की अच्छी भीड़ देखी जा रही है।","author":"मनोरंजन डेस्क","location_name":"मुंबई","gradient_css":"linear-gradient(135deg, #6622BB, #E13282)","image_path":"\/uploads\/articles\/news-cinema.jpg","is_lead":"0","is_breaking":"0","is_published":"1","likes":"31","created_at":"2026-12-14 13:51:20","category_name":"मनोरंजन","category_slug":"entertainment","badge_color":"#6622BB"},{"id":"4","category_id":"9","title":"बोर्ड परीक्षा 2027 और प्रतियोगी परीक्षाओं के नए शेड्यूल से जुड़े महत्वपूर्ण दिशा-निर्देश","slug":"board-exam-2027-guidelines","summary":"परीक्षा बोर्ड ने विद्यार्थियों की सुविधा के लिए प्रैक्टिकल और मुख्य परीक्षाओं की तिथियों का प्रारूप जारी किया है।","body":"परीक्षा बोर्ड ने विद्यार्थियों की सुविधा के लिए प्रैक्टिकल और मुख्य परीक्षाओं की तिथियों का प्रारूप जारी किया है।\n\nछात्र आधिकारिक पोर्टल पर जाकर मॉडल प्रश्नपत्र और सैंपल गाइडलाइंस डाउनलोड कर सकते हैं।","author":"शिक्षा डेस्क","location_name":"लखनऊ","gradient_css":"linear-gradient(135deg, #3E6472, #01AD1B)","image_path":"\/uploads\/articles\/news-tech.jpg","is_lead":"0","is_breaking":"0","is_published":"1","likes":"28","created_at":"2026-12-14 13:51:20","category_name":"करियर","category_slug":"career","badge_color":"#3E6472"},{"id":"3","category_id":"8","title":"प्रमुख महानगरों में वायु गुणवत्ता सूचकांक (AQI) की ताज़ा स्थिति और सुधार के उपाय","slug":"aqi-update-metro-cities","summary":"सर्दियों के मौसम में हवा की रफ्तार कम होने से महानगरों में वायु गुणवत्ता पर असर पड़ा है।","body":"सर्दियों के मौसम में हवा की रफ्तार कम होने से महानगरों में वायु गुणवत्ता पर असर पड़ा है।\n\nप्रशासन ने निर्माण स्थलों पर धूल नियंत्रण और सार्वजनिक परिवहन के उपयोग को बढ़ावा देने के लिए विशेष अभियान शुरू किया है।","author":"पर्यावरण डेस्क","location_name":"नई दिल्ली","gradient_css":"linear-gradient(135deg, #0075A2, #12134c)","image_path":"\/uploads\/articles\/news-aqi.jpg","is_lead":"0","is_breaking":"1","is_published":"1","likes":"15","created_at":"2026-12-14 13:51:20","category_name":"पर्यावरण","category_slug":"environment","badge_color":"#01AD1B"},{"id":"2","category_id":"7","title":"What If ₹20,000\/Month Invested for 10 Years Could Have Grown Into ₹3.95 Cr* Over 20 Years? Customized Investment Plan","slug":"customized-investment-plan-sip","summary":"नियमित मासिक निवेश (SIP) और कंपाउंडिंग की शक्ति के माध्यम से लंबी अवधि में बड़ा कॉर्पस तैयार किया जा सकता है।","body":"नियमित मासिक निवेश (SIP) और कंपाउंडिंग की शक्ति के माध्यम से लंबी अवधि में बड़ा कॉर्पस तैयार किया जा सकता है।\n\nवित्तीय सलाहकारों के अनुसार, लक्ष्य आधारित पोर्टफोलियो में इक्विटी और डेट का संतुलन जोखिम को कम करते हुए बेहतर रिटर्न दे सकता है।","author":"बिज़नेस डेस्क","location_name":"मुंबई","gradient_css":"linear-gradient(135deg, #8A6D3E, #4B0505)","image_path":"\/uploads\/articles\/news-business.jpg","is_lead":"0","is_breaking":"0","is_published":"1","likes":"19","created_at":"2026-12-14 13:51:20","category_name":"पर्सनल फाइनेंस","category_slug":"personal-finance","badge_color":"#D95324"}],
+      breaking: ["डिजिटल बुनियादी ढांचे और हरित ऊर्जा निवेश के लिए नई राष्ट्रीय नीति का ऐलान","बैंकिंग और आईटी शेयरों में खरीदारी से घरेलू बाज़ार में सकारात्मक बढ़त","प्रमुख महानगरों में वायु गुणवत्ता सूचकांक (AQI) की ताज़ा स्थिति और सुधार के उपाय"],
+      videos: [{"id":"7","title":"UP Election 2027 | Sanjay Nishad: 2 बजते ही BJP को बड़ा झटका? | Breaking News | BJP | NDA | Rajbhar","duration":"YouTube","source_type":"youtube","youtube_id":"ZyasB2EPZkI","video_url":"https:\/\/www.youtube.com\/watch?v=ZyasB2EPZkI","thumbnail_url":"https:\/\/i.ytimg.com\/vi\/ZyasB2EPZkI\/hqdefault.jpg","poster_gradient":"linear-gradient(180deg, rgba(0,0,0,0.1), rgba(0,0,0,0.4)), #1E1E1E","sort_order":"1","is_active":"1","created_at":"2026-12-14 14:30:46"},{"id":"1","title":"बजट और आर्थिक सुधारों पर विशेष विश्लेषण","duration":"04:12","source_type":"manual","youtube_id":null,"video_url":null,"thumbnail_url":null,"poster_gradient":"linear-gradient(180deg, rgba(0,0,0,0.1), rgba(0,0,0,0.4)), #4B0505","sort_order":"1","is_active":"1","created_at":"2026-12-14 13:51:20"},{"id":"8","title":"Indigo Flight Cancellations Refund: इंडिगो क्राइसिस पर क्या बोले राम मोहन नायडू? | Breaking News","duration":"YouTube","source_type":"youtube","youtube_id":"oIe_NyknCco","video_url":"https:\/\/www.youtube.com\/watch?v=oIe_NyknCco","thumbnail_url":"https:\/\/i.ytimg.com\/vi\/oIe_NyknCco\/hqdefault.jpg","poster_gradient":"linear-gradient(180deg, rgba(0,0,0,0.1), rgba(0,0,0,0.4)), #1E1E1E","sort_order":"2","is_active":"1","created_at":"2026-12-14 14:30:46"},{"id":"2","title":"उत्तर भारत में सर्दी और कोहरे का ताजा हाल","duration":"02:45","source_type":"manual","youtube_id":null,"video_url":null,"thumbnail_url":null,"poster_gradient":"linear-gradient(180deg, rgba(0,0,0,0.1), rgba(0,0,0,0.4)), #3E6472","sort_order":"2","is_active":"1","created_at":"2026-12-14 13:51:20"},{"id":"9","title":"SP Congress Alliance Crisis: Akhilesh Yadav क्यों नहीं मान रहे Rahul Gandhi की डिमांड? | UP Election","duration":"YouTube","source_type":"youtube","youtube_id":"rnZN3dL9eBk","video_url":"https:\/\/www.youtube.com\/watch?v=rnZN3dL9eBk","thumbnail_url":"https:\/\/i.ytimg.com\/vi\/rnZN3dL9eBk\/hqdefault.jpg","poster_gradient":"linear-gradient(180deg, rgba(0,0,0,0.1), rgba(0,0,0,0.4)), #1E1E1E","sort_order":"3","is_active":"1","created_at":"2026-12-14 14:30:46"},{"id":"3","title":"क्रिकेट: आगामी सीरीज के लिए टीम इंडिया की रणनीति","duration":"03:30","source_type":"manual","youtube_id":null,"video_url":null,"thumbnail_url":null,"poster_gradient":"linear-gradient(180deg, rgba(0,0,0,0.1), rgba(0,0,0,0.4)), #10044a","sort_order":"3","is_active":"1","created_at":"2026-12-14 13:51:20"},{"id":"10","title":"Massive Explosion in Asansol Coal Mine!: सुरंग से मदद की अवाजें? | NDRF Rescue Operation | Breaking","duration":"YouTube","source_type":"youtube","youtube_id":"19l4Ur2Kh0Y","video_url":"https:\/\/www.youtube.com\/watch?v=19l4Ur2Kh0Y","thumbnail_url":"https:\/\/i.ytimg.com\/vi\/19l4Ur2Kh0Y\/hqdefault.jpg","poster_gradient":"linear-gradient(180deg, rgba(0,0,0,0.1), rgba(0,0,0,0.4)), #1E1E1E","sort_order":"4","is_active":"1","created_at":"2026-12-14 14:30:46"},{"id":"4","title":"टेक्नोलॉजी: भारत में एआई स्टार्टअप्स की नई उड़ान","duration":"05:08","source_type":"manual","youtube_id":null,"video_url":null,"thumbnail_url":null,"poster_gradient":"linear-gradient(180deg, rgba(0,0,0,0.1), rgba(0,0,0,0.4)), #5C4A72","sort_order":"4","is_active":"1","created_at":"2026-12-14 13:51:20"},{"id":"5","title":"शेयर बाज़ार: इस हफ्ते किन सेक्टरों पर रहेगी नज़र","duration":"03:54","source_type":"manual","youtube_id":null,"video_url":null,"thumbnail_url":null,"poster_gradient":"linear-gradient(180deg, rgba(0,0,0,0.1), rgba(0,0,0,0.4)), #8A6D3E","sort_order":"5","is_active":"1","created_at":"2026-12-14 13:51:20"},{"id":"6","title":"ऑटोमोबाइल: नई इलेक्ट्रिक एसयूवी का फर्स्ट लुक","duration":"04:40","source_type":"manual","youtube_id":null,"video_url":null,"thumbnail_url":null,"poster_gradient":"linear-gradient(180deg, rgba(0,0,0,0.1), rgba(0,0,0,0.4)), #6B4A42","sort_order":"6","is_active":"1","created_at":"2026-12-14 13:51:20"}],
+      pollOptions: [{"id":"1","poll_id":"1","label":"हाँ, बड़ा लाभ होगा","votes":"890","sort_order":"1"},{"id":"2","poll_id":"1","label":"आंशिक असर दिखेगा","votes":"370","sort_order":"2"},{"id":"3","poll_id":"1","label":"कहना अभी जल्दी है","votes":"160","sort_order":"3"}],
+      liveTvCaption: "Newz Label Hindi न्यूज़ लाइव स्ट्रीम सक्रिय है",
+      wordBank: ["INDIA","NEWSY","MEDIA","PRESS","DAILY"]    };
+  </script>
+  <script src="/portal.js"></script>
 </body>
 </html>
+
+<!-- DEBUG-VIEW ENDED 1 APPPATH\Views\frontend\home.php -->
