@@ -1,0 +1,19 @@
+# Composer & runtime artifacts
+cms/vendor/
+cms/writable/cache/*
+!cms/writable/cache/index.html
+cms/writable/logs/*
+!cms/writable/logs/index.html
+cms/writable/session/*
+!cms/writable/session/index.html
+cms/writable/debugbar/*
+!cms/writable/debugbar/index.html
+
+# Agent/tooling files
+.agents/
+skills-lock.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log

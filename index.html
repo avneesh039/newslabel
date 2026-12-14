@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ABP News Hindi — ताजा ख़बरें, Breaking Hindi News, हिंदी समाचार</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Utility Bar -->
+  <section class="top-utility-bar" aria-label="शीर्ष उपयोगिता पट्टी">
+    <div class="top-utility-inner">
+      <div class="utility-left">
+        <button type="button" class="live-tv-badge" id="open-live-tv-btn">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span data-i18n="liveTv">लाइव टीवी</span>
+        </button>
+        <span class="utility-date" id="current-date-label">रविवार, 13 दिसंबर 2026</span>
+      </div>
+      <div class="utility-right">
+        <div class="language-select-wrap">
+          <select id="language-select" aria-label="Language">
+            <option value="hi" selected>हिन्दी</option>
+            <option value="en">English</option>
+            <option value="mr">मराठी</option>
+            <option value="pa">ਪੰਜਾਬੀ</option>
+            <option value="bn">বাংলা</option>
+            <option value="gu">ગુજરાતી</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-brand-group">
+        <a href="#top-stories" class="brand-logo" aria-label="ABP News Home">
+          <span class="brand-mark">abp</span>
+          <span class="brand-sub" data-i18n="brandSub">न्यूज़</span>
+        </a>
+        <button id="explore" type="button" aria-expanded="false" aria-controls="explore-drawer">
+          <span aria-hidden="true">☰</span>
+          <span data-i18n="explore">एक्सप्लोरर</span>
+        </button>
+      </div>
+
+      <nav class="primary-nav" aria-label="मुख्य श्रेणियाँ">
+        <button type="button" class="nav-link active" data-category="all" data-i18n="navHome">होम</button>
+        <button type="button" class="nav-link" data-category="देश" data-i18n="navIndia">देश</button>
+        <button type="button" class="nav-link" data-category="दुनिया" data-i18n="navWorld">दुनिया</button>
+        <a href="#live-video" class="nav-link" data-i18n="navVideo">वीडियो</a>
+        <button type="button" class="nav-link" data-category="खेल" data-i18n="navSports">खेल</button>
+        <button type="button" class="nav-link" data-category="बिज़नेस" data-i18n="navBusiness">बिज़नेस</button>
+        <a href="#games-section" class="nav-link" data-i18n="navGames">गेम्स</a>
+
+        <div class="more-dropdown-wrap">
+          <button id="more_category" type="button" aria-expanded="false" aria-controls="more-dropdown-menu">
+            <span data-i18n="more">अन्य</span>
+            <span aria-hidden="true">▾</span>
+          </button>
+          <div class="more-dropdown-menu" id="more-dropdown-menu" role="menu">
+            <button type="button" data-category="मनोरंजन" role="menuitem">मनोरंजन</button>
+            <button type="button" data-category="टेक्नोलॉजी" role="menuitem">टेक्नोलॉजी</button>
+            <button type="button" data-category="पर्यावरण" role="menuitem">पर्यावरण</button>
+            <button type="button" data-category="करियर" role="menuitem">करियर व शिक्षा</button>
+            <button type="button" data-category="पर्सनल फाइनेंस" role="menuitem">पर्सनल फाइनेंस</button>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Explore Drawer -->
+    <div class="explore-drawer" id="explore-drawer">
+      <div class="explore-drawer-inner">
+        <div class="explore-col">
+          <h4>प्रमुख खबरें</h4>
+          <ul>
+            <li><button type="button" data-category="all">सभी ताजा समाचार</button></li>
+            <li><button type="button" data-category="देश">देश व राजनीति</button></li>
+            <li><button type="button" data-category="दुनिया">अंतरराष्ट्रीय</button></li>
+            <li><button type="button" data-category="खेल">खेल जगत</button></li>
+          </ul>
+        </div>
+        <div class="explore-col">
+          <h4>मल्टीमीडिया</h4>
+          <ul>
+            <li><button type="button" id="drawer-live-tv">ABP लाइव टीवी</button></li>
+            <li><a href="#live-video">शॉर्ट वीडियो रील्स</a></li>
+            <li><a href="#live-video">बजट और विशेष चर्चा</a></li>
+          </ul>
+        </div>
+        <div class="explore-col">
+          <h4>यूटिलिटी और बाज़ार</h4>
+          <ul>
+            <li><button type="button" data-category="बिज़नेस">बिज़नेस और मार्केट</button></li>
+            <li><button type="button" data-category="पर्सनल फाइनेंस">पर्सनल फाइनेंस</button></li>
+            <li><button type="button" data-category="करियर">करियर व शिक्षा</button></li>
+          </ul>
+        </div>
+        <div class="explore-col">
+          <h4>इंटरैक्टिव</h4>
+          <ul>
+            <li><a href="#games-section">Word Guess (दैनिक पहेली)</a></li>
+            <li><a href="#poll-panel">जनमत पोल</a></li>
+            <li><a href="#newsletter-section">ई-न्यूज़लेटर</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Breaking News Bar -->
+  <section class="breaking-bar" aria-label="ब्रेकिंग न्यूज़">
+    <div class="breaking-inner">
+      <span class="breaking-label" data-i18n="breaking">ब्रेकिंग न्यूज़</span>
+      <span class="breaking-text" id="breaking-ticker-text"></span>
+      <button type="button" class="ticker-next-btn" id="ticker-next-btn" aria-label="अगली ब्रेकिंग न्यूज़">अगली ›</button>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="page-main">
+    <!-- Interactive Category Filter Strip -->
+    <section class="category-filter-bar" id="category-filter-bar" aria-label="श्रेणी फ़िल्टर">
+      <button type="button" class="filter-pill active" data-category="all">सभी खबरें</button>
+      <button type="button" class="filter-pill" data-category="देश">देश</button>
+      <button type="button" class="filter-pill" data-category="बिज़नेस">बिज़नेस</button>
+      <button type="button" class="filter-pill" data-category="खेल">खेल</button>
+      <button type="button" class="filter-pill" data-category="मनोरंजन">मनोरंजन</button>
+      <button type="button" class="filter-pill" data-category="टेक्नोलॉजी">टेक्नोलॉजी</button>
+      <button type="button" class="filter-pill" data-category="पर्सनल फाइनेंस">पर्सनल फाइनेंस</button>
+      <button type="button" class="filter-pill" data-category="पर्यावरण">पर्यावरण</button>
+      <button type="button" class="filter-pill" data-category="करियर">करियर</button>
+    </section>
+
+    <!-- Hero & Top Stories Section -->
+    <section class="hero-grid" id="top-stories" aria-label="प्रमुख समाचार">
+      <article class="lead-card" id="lead-story-card" tabindex="0" role="button">
+        <div class="lead-media">
+          <span class="lead-category-pill" data-i18n="leadBadge">बड़ी ख़बर</span>
+          <div>
+            <span class="story-meta" style="color: rgba(255,255,255,0.85);">
+              <span>नई दिल्ली</span> • <span>12 मिनट पहले</span>
+            </span>
+          </div>
+        </div>
+        <div class="lead-body">
+          <h1 class="lead-title">
+            डिजिटल बुनियादी ढांचे और हरित ऊर्जा निवेश के लिए नई राष्ट्रीय नीति का ऐलान
+          </h1>
+          <p class="lead-summary">
+            राजधानी में आयोजित उच्च-स्तरीय बैठक के बाद औद्योगिक गलियारों, सेमीकंडक्टर विनिर्माण और स्वच्छ ऊर्जा परियोजनाओं के लिए समयबद्ध रोडमैप जारी किया गया।
+          </p>
+          <div class="story-meta">
+            <span>ABP न्यूज़ ब्यूरो</span>
+            <span>•</span>
+            <span>3 मिनट पढ़ें</span>
+          </div>
+        </div>
+      </article>
+
+      <aside class="side-stories" aria-label="ताजा ख़बरें">
+        <div class="section-header-bar">
+          <h2 class="subheading section-title-accent">
+            <span class="section-dot" aria-hidden="true"></span>
+            <span data-i18n="latestNews">ताजा ख़बरें</span>
+          </h2>
+          <button type="button" id="reset-category-btn" style="border:none;background:none;font-size:12px;color:var(--theme-color);font-weight:600;">सभी देखें</button>
+        </div>
+        <div id="side-stories-list"></div>
+      </aside>
+    </section>
+
+    <!-- Dark Video Reel Section -->
+    <section class="video-section" id="live-video" aria-label="ABP वीडियो रील्स">
+      <div class="video-header">
+        <h2>
+          <span class="section-dot" aria-hidden="true"></span>
+          <span data-i18n="videoHeading">वीडियो न्यूज़</span>
+        </h2>
+        <div class="video-controls">
+          <div class="swiper-button swiper-prev-button" id="video-prev-btn" role="button" tabindex="0" aria-label="पिछला वीडियो">◀</div>
+          <div class="swiper-button swiper-next-button" id="video-next-btn" role="button" tabindex="0" aria-label="अगला वीडियो">▶</div>
+        </div>
+      </div>
+
+      <div class="video-carousel" id="video-carousel"></div>
+    </section>
+
+    <!-- Middle Split: Category News + Interactive Sidebar -->
+    <section class="middle-split" id="category-news" aria-label="श्रेणी समाचार और गेम्स">
+      <div id="taboola-below-category-thumbnails-pl1">
+        <div class="section-header-bar">
+          <h2 class="section-title-accent">
+            <span class="section-dot" aria-hidden="true"></span>
+            <span id="category-section-heading" data-i18n="featuredStories">प्रमुख श्रेणियाँ</span>
+          </h2>
+          <span id="category-count-badge" style="font-size:12px;color:var(--gray-color);font-weight:600;"></span>
+        </div>
+
+        <div class="category-cards-grid" id="category-cards-grid"></div>
+      </div>
+
+      <!-- Sidebar Stack -->
+      <aside class="sidebar-stack">
+        <!-- Word Guess Card -->
+        <div class="games-panel" id="games-section" aria-label="दैनिक गेम्स">
+          <div class="section-header-bar">
+            <h3 class="section-title-accent">
+              <span class="section-dot" aria-hidden="true"></span>
+              <span data-i18n="gamesTitle">डेली गेम्स</span>
+            </h3>
+          </div>
+
+          <a href="#word-guess" class="mw-card" id="open-word-guess">
+            <div class="mw-card-art art-word">
+              <span>DEC 13</span>
+              <div class="mw-art-tiles" aria-hidden="true">
+                <span class="mw-art-tile gold">W</span>
+                <span class="mw-art-tile">O</span>
+                <span class="mw-art-tile gold">R</span>
+                <span class="mw-art-tile">D</span>
+                <span class="mw-art-tile gold">S</span>
+                <span class="mw-art-tile">!</span>
+              </div>
+            </div>
+            <div class="mw-card-content">
+              <span class="mw-card-date">DEC 13</span>
+              <span class="mw-card-title">Word Guess</span>
+              <span class="mw-card-desc">Six tries to crack today's five-letter word.</span>
+              <span class="mw-play-btn">PLAY</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Quick Poll Widget -->
+        <div class="poll-panel" id="poll-panel" aria-label="जनमत पोल">
+          <div class="section-header-bar">
+            <h3 class="section-title-accent">
+              <span class="section-dot" aria-hidden="true"></span>
+              <span data-i18n="pollTitle">आज का सवाल</span>
+            </h3>
+          </div>
+          <p class="poll-question">क्या डिजिटल भुगतान और हरित ऊर्जा निवेश से 2027 में तेज़ आर्थिक विकास होगा?</p>
+          <div class="poll-options" id="poll-options"></div>
+          <div id="poll-total-votes" style="font-size:11px;color:var(--gray-color);">कुल वोट: 1,420</div>
+        </div>
+
+        <!-- Live Updates Timeline -->
+        <div class="timeline-panel" aria-label="लाइव अपडेट्स">
+          <div class="section-header-bar">
+            <h3 class="section-title-accent">
+              <span class="section-dot" aria-hidden="true"></span>
+              <span data-i18n="liveUpdates">लाइव अपडेट्स</span>
+            </h3>
+          </div>
+          <ul class="timeline-list">
+            <li class="timeline-item">
+              <span class="timeline-time">16:25 IST</span>
+              कैबिनेट ब्रीफिंग में डिजिटल इंफ्रास्ट्रक्चर कोष के विस्तार की पुष्टि।
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-time">15:50 IST</span>
+              सेंसेक्स 340 अंकों की बढ़त के साथ बंद होने की ओर।
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-time">14:30 IST</span>
+              मौसम विभाग ने उत्तर भारत के 8 राज्यों के लिए कोहरे का येलो अलर्ट जारी किया।
+            </li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Newsletter Subscription Banner -->
+    <section class="newsletter-banner" id="newsletter-section" aria-label="न्यूज़लेटर">
+      <div>
+        <h3 style="color:var(--gudi-heading-color);" data-i18n="newsletterTitle">ABP डेली ब्रीफिंग</h3>
+        <p style="margin:4px 0 0;font-size:13px;color:var(--default-color);">
+          सुबह की सबसे बड़ी ख़बरें और विश्लेषण सीधे अपने इनबॉक्स में पाएं।
+        </p>
+      </div>
+      <form class="newsletter-form" id="newsletter-form">
+        <input type="email" id="newsletter-email" placeholder="अपना ईमेल दर्ज करें" aria-label="ईमेल" required />
+        <button type="submit">सब्सक्राइब करें</button>
+      </form>
+      <div id="newsletter-feedback" style="width:100%;font-size:12px;font-weight:600;color:var(--default-category);"></div>
+    </section>
+  </main>
+
+  <!-- Word Guess Interactive Modal -->
+  <div class="modal-backdrop" id="word-guess-modal" role="dialog" aria-modal="true" aria-labelledby="word-modal-heading">
+    <div class="word-modal">
+      <div class="modal-header-row">
+        <h3 id="word-modal-heading">Word Guess — DEC 13</h3>
+        <button type="button" class="modal-close-btn" id="close-word-guess" aria-label="बंद करें">✕</button>
+      </div>
+      <div class="word-grid" id="word-grid"></div>
+      <div class="word-input-row">
+        <input id="word-guess-input" type="text" maxlength="5" placeholder="5-letter word" aria-label="Enter 5-letter word" />
+        <button type="button" id="word-guess-submit">Try</button>
+        <button type="button" id="word-guess-reset" style="background:var(--gray-color);">New</button>
+      </div>
+      <div class="word-keyboard" id="word-keyboard"></div>
+      <div id="word-guess-status" style="font-size:12px;font-weight:600;color:var(--text-slate);"></div>
+    </div>
+  </div>
+
+  <!-- Article Reader Modal -->
+  <div class="modal-backdrop" id="article-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="article-modal-title">
+    <div class="article-modal">
+      <div class="modal-header-row">
+        <span class="news-card-tag" id="article-modal-tag"></span>
+        <button type="button" class="modal-close-btn" id="close-article-modal" aria-label="लेख बंद करें">✕</button>
+      </div>
+      <div class="article-hero-banner" id="article-modal-banner">
+        <span id="article-modal-meta" style="font-size:12px;opacity:0.9;"></span>
+      </div>
+      <h2 id="article-modal-title"></h2>
+      <div class="article-body-copy" id="article-modal-body"></div>
+      <div class="article-actions-bar">
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="action-chip-btn" id="article-like-btn">👍 पसंद (<span id="article-like-count">24</span>)</button>
+          <button type="button" class="action-chip-btn" id="article-copy-btn">🔗 लिंक कॉपी करें</button>
+        </div>
+        <span id="article-copy-status" style="font-size:12px;color:var(--default-category);font-weight:600;"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Video / Live TV Player Modal -->
+  <div class="modal-backdrop" id="video-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+    <div class="video-modal">
+      <div class="modal-header-row">
+        <h3 id="video-modal-title" style="color:var(--white-color);">ABP लाइव टीवी</h3>
+        <button type="button" class="modal-close-btn" id="close-video-modal" aria-label="वीडियो बंद करें">✕</button>
+      </div>
+      <div class="video-stage">
+        <div class="play-circle" style="width:56px;height:56px;font-size:20px;">▶</div>
+        <div id="video-stage-caption" style="font-size:14px;font-weight:600;text-align:center;padding:0 16px;">
+          ABP न्यूज़ लाइव स्ट्रीम सक्रिय है
+        </div>
+        <div style="display:flex;gap:10px;">
+          <button type="button" class="video-repeat-pill" id="video-mute-btn">🔊 ऑडियो: चालू</button>
+          <button type="button" class="video-repeat-pill" id="video-quality-btn">HD 1080p</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="brand-logo">
+          <span class="brand-mark">abp</span>
+          <span class="brand-sub" style="color: var(--white-color);">न्यूज़</span>
+        </div>
+        <div class="footer-links">
+          <a href="#top-stories">हमारे बारे में</a>
+          <a href="#newsletter-section">संपर्क करें</a>
+          <a href="#footer">गोपनीयता नीति</a>
+          <a href="#footer">नियम व शर्तें</a>
+          <a href="#live-video">लाइव टीवी</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 ABP Network. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
